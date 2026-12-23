@@ -75,4 +75,60 @@ public class FiloController(AppDbContext context) : Controller
 
         return View(await sorgu.ToListAsync());
     }
+
+    public async Task<IActionResult> Detay(int id, DateOnly? baslangic, DateOnly? bitis)
+    {
+        var arac = await context.Araclar
+            .Include(a => a.Kategori)
+            .Include(a => a.Sube)
+            .FirstOrDefaultAsync(a => a.Id == id);
+
+        if (arac == null)
+        {
+            return NotFound();
+        }
+
+        var bugun = DateOnly.FromDateTime(DateTime.Today);
+
+        // Aracı meşgul eden, henüz bitmemiş rezervasyonlar ("dolu tarihler")
+        var doluTarihler = await context.Rezervasyonlar
+            .Where(r => r.AracId == id
+                     && (r.Durum == RezervasyonDurumu.Beklemede || r.Durum == RezervasyonDurumu.Onaylandi)
+                     && r.BitisTarihi > bugun)
+            .OrderBy(r => r.BaslangicTarihi)
+            .ToListAsync();
+
+        ViewData["DoluTarihler"] = doluTarihler;
+        ViewData["Baslangic"] = baslangic;
+        ViewData["Bitis"] = bitis;
+
+        // Tarih seçildiyse müsaitlik ve toplam ücret
+        if (baslangic != null && bitis != null)
+        {
+            var hata = Musaitlik.TarihHatasi(baslangic.Value, bitis.Value, bugun);
+            if (hata != null)
+            {
+                ViewData["TarihHatasi"] = hata;
+            }
+            else
+            {
+                var cakisma = doluTarihler.Any(r => Musaitlik.Cakisiyor(r.BaslangicTarihi, r.BitisTarihi, baslangic.Value, bitis.Value));
+                var gunSayisi = bitis.Value.DayNumber - baslangic.Value.DayNumber;
+                ViewData["Musait"] = arac.Durum != AracDurumu.Bakimda && !cakisma;
+                ViewData["GunSayisi"] = gunSayisi;
+                ViewData["Toplam"] = arac.GunlukUcret * gunSayisi;
+            }
+        }
+
+        // Aynı kategoriden benzer araçlar
+        ViewData["Benzerler"] = await context.Araclar
+            .Include(a => a.Kategori)
+            .Include(a => a.Sube)
+            .Where(a => a.KategoriId == arac.KategoriId && a.Id != arac.Id && a.Durum != AracDurumu.Bakimda)
+            .OrderBy(a => a.GunlukUcret)
+            .Take(3)
+            .ToListAsync();
+
+        return View(arac);
+    }
 }

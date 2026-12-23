@@ -1,0 +1,133 @@
+@model Arac
+@{
+    ViewData["Title"] = $"{Model.Marka} {Model.Model}";
+    var doluTarihler = (List<Rezervasyon>)ViewData["DoluTarihler"]!;
+    var benzerler = (List<Arac>)ViewData["Benzerler"]!;
+    var baslangic = ViewData["Baslangic"] as DateOnly?;
+    var bitis = ViewData["Bitis"] as DateOnly?;
+    var musait = ViewData["Musait"] as bool?;
+    var gunSayisi = ViewData["GunSayisi"] as int?;
+    var toplam = ViewData["Toplam"] as decimal?;
+    var bugun = DateTime.Today.ToString("yyyy-MM-dd");
+    var bakimda = Model.Durum == AracDurumu.Bakimda;
+
+    // Benzer araç kartlarında toplam ücret gösterilmesin (tarihler bu araç için seçildi).
+    var kartVerisi = new ViewDataDictionary(ViewData);
+    kartVerisi["GunSayisi"] = 0;
+}
+
+@section Hero {
+    <section class="sayfa-ust pb-4">
+        <div class="container">
+            <nav aria-label="Konum" class="mb-3 anim-giris">
+                <ol class="breadcrumb yol-izi mb-0">
+                    <li class="breadcrumb-item"><a asp-controller="Filo" asp-action="Index">Araçlar</a></li>
+                    <li class="breadcrumb-item"><a asp-controller="Filo" asp-action="Index" asp-route-KategoriId="@Model.KategoriId">@Model.Kategori?.Ad</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">@Model.Marka @Model.Model</li>
+                </ol>
+            </nav>
+            <h1 class="sayfa-ust-baslik mb-2 anim-giris anim-gecikme-1">@Model.Marka @Model.Model</h1>
+            <p class="sayfa-ust-metin mb-0 anim-giris anim-gecikme-2">@Model.Yil · @Model.Kategori?.Ad · @Model.Sube?.Ad, @Model.Sube?.Sehir</p>
+        </div>
+    </section>
+}
+
+<div class="row g-4 g-xl-5 mt-1">
+    <div class="col-12 col-lg-7">
+        <div class="arac-buyuk detay-gorsel anim-giris"><partial name="_AracGorsel" model="Model" /></div>
+
+        <ul class="ozellik-izgara anim-giris anim-gecikme-1">
+            <li><i class="bi bi-calendar3" aria-hidden="true"></i><span>Model yılı</span><strong>@Model.Yil</strong></li>
+            <li><i class="bi bi-gear" aria-hidden="true"></i><span>Vites</span><strong>@Model.Vites</strong></li>
+            <li><i class="bi bi-fuel-pump" aria-hidden="true"></i><span>Yakıt</span><strong>@Model.YakitTuru</strong></li>
+            <li><i class="bi bi-tags" aria-hidden="true"></i><span>Kategori</span><strong>@Model.Kategori?.Ad</strong></li>
+        </ul>
+
+        <div class="detay-blok anim-giris anim-gecikme-2">
+            <h2 class="detay-blok-baslik">Teslim şubesi</h2>
+            <p class="mb-1 fw-semibold">@Model.Sube?.Ad</p>
+            <p class="mb-1 text-secondary">@Model.Sube?.Adres, @Model.Sube?.Sehir</p>
+            <p class="mb-0 text-secondary"><i class="bi bi-telephone me-2" aria-hidden="true"></i>@Model.Sube?.Telefon</p>
+        </div>
+
+        <div class="detay-blok anim-giris anim-gecikme-3">
+            <h2 class="detay-blok-baslik">Dolu tarihler</h2>
+            @if (doluTarihler.Count == 0)
+            {
+                <p class="mb-0 text-secondary">Yaklaşan bir rezervasyon yok; araç tüm tarihlerde müsait.</p>
+            }
+            else
+            {
+                <ul class="dolu-liste">
+                    @foreach (var r in doluTarihler)
+                    {
+                        <li><i class="bi bi-calendar-x" aria-hidden="true"></i>@Bicim.Tarih(r.BaslangicTarihi) – @Bicim.Tarih(r.BitisTarihi)</li>
+                    }
+                </ul>
+            }
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-5">
+        <aside class="fiyat-kart anim-giris anim-gecikme-1" aria-label="Fiyat ve müsaitlik">
+            <div class="fiyat-kart-ust">
+                <div>
+                    <div class="fiyat-kart-tutar">@Bicim.Para(Model.GunlukUcret)</div>
+                    <div class="fiyat-kart-birim">günlük ücret</div>
+                </div>
+                <span class="@Bicim.Rozet(Model.Durum)">@Bicim.Ad(Model.Durum)</span>
+            </div>
+
+            @if (bakimda)
+            {
+                <div class="musaitlik-sonuc dolu" role="status"><i class="bi bi-tools" aria-hidden="true"></i>Bu araç şu an bakımda; rezervasyona kapalıdır.</div>
+            }
+            else
+            {
+                <form method="get" asp-action="Detay" asp-route-id="@Model.Id" class="musaitlik-form">
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <label for="baslangic" class="form-label">Alış</label>
+                            <input type="date" id="baslangic" name="baslangic" value="@baslangic?.ToString("yyyy-MM-dd")" min="@bugun" class="form-control" required />
+                        </div>
+                        <div class="col-6">
+                            <label for="bitis" class="form-label">İade</label>
+                            <input type="date" id="bitis" name="bitis" value="@bitis?.ToString("yyyy-MM-dd")" min="@bugun" class="form-control" required />
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-cizgili w-100 mt-3">Müsaitliği Kontrol Et</button>
+                </form>
+
+                @if (ViewData["TarihHatasi"] != null)
+                {
+                    <div class="musaitlik-sonuc dolu" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i>@ViewData["TarihHatasi"]</div>
+                }
+                else if (musait == true)
+                {
+                    <div class="musaitlik-sonuc musait" role="status">
+                        <i class="bi bi-check-circle" aria-hidden="true"></i>
+                        <div>Bu tarihlerde müsait.<div class="musaitlik-toplam">@gunSayisi gün × @Bicim.Para(Model.GunlukUcret) = <strong>@Bicim.Para(toplam!.Value)</strong></div></div>
+                    </div>
+                }
+                else if (musait == false)
+                {
+                    <div class="musaitlik-sonuc dolu" role="status"><i class="bi bi-x-circle" aria-hidden="true"></i>Seçtiğiniz tarihlerde araç dolu. Başka tarih deneyin.</div>
+                }
+            }
+        </aside>
+    </div>
+</div>
+
+@if (benzerler.Count > 0)
+{
+    <section class="bolum">
+        <div class="ust-baslik mb-2 reveal">Benzer Araçlar</div>
+        <h2 class="bolum-baslik mb-4 reveal">@Model.Kategori?.Ad kategorisinden diğerleri</h2>
+        <div class="arac-izgara">
+            @for (var i = 0; i < benzerler.Count; i++)
+            {
+                <div class="reveal" style="--gecikme: @(i * 0.1)s"><partial name="_AracKart" model="benzerler[i]" view-data="kartVerisi" /></div>
+            }
+        </div>
+    </section>
+}
