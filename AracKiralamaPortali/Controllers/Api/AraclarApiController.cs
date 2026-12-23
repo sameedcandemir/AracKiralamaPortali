@@ -10,7 +10,6 @@ namespace AracKiralamaPortali.Controllers.Api;
 /// <summary>Araçlar için Web API: listeleme, getirme, ekleme, güncelleme ve silme.</summary>
 [ApiController]
 [Route("api/araclar")]
-[Produces("application/json")]
 public class AraclarApiController(AppDbContext context) : ControllerBase
 {
     /// <summary>Tüm araçları listeler. İsteğe bağlı olarak kategori ve şubeye göre süzer.</summary>

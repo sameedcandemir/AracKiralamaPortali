@@ -1,0 +1,36 @@
+### Araç Kiralama Portalı – API testleri
+### VS Code'da "REST Client" eklentisiyle her isteğin üstündeki "Send Request" bağlantısına basın.
+### Uygulama önce çalışıyor olmalı:  dotnet run --urls http://localhost:5000
+### Ekleme, güncelleme ve silme Admin ister: tarayıcıda admin olarak giriş yapıp
+### Swagger'dan (http://localhost:5000/swagger) denemek daha kolaydır.
+
+@adres = http://localhost:5000
+
+### 1) Tüm araçlar  -> 200 OK
+GET {{adres}}/api/araclar
+
+### 2) Kategoriye göre süz (1 = Ekonomi)  -> 200 OK
+GET {{adres}}/api/araclar?kategoriId=1
+
+### 3) Tek araç  -> 200 OK
+GET {{adres}}/api/araclar/1
+
+### 4) Olmayan araç  -> 404 Not Found (ProblemDetails)
+GET {{adres}}/api/araclar/99999
+
+### 5) Giriş yapmadan ekleme  -> 401 Unauthorized (JSON, yönlendirme yok)
+POST {{adres}}/api/araclar
+Content-Type: application/json
+
+{
+  "marka": "Toyota",
+  "model": "Corolla",
+  "yil": 2025,
+  "plaka": "34 API 001",
+  "yakitTuru": "Hibrit",
+  "vites": "Otomatik",
+  "gunlukUcret": 1750,
+  "durum": "Musait",
+  "kategoriId": 1,
+  "subeId": 1
+}
