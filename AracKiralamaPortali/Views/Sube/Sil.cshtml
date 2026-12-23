@@ -1,0 +1,46 @@
+@model Sube
+@{
+    ViewData["Title"] = "Şube Sil";
+    Layout = "_YonetimLayout";
+    var rezervasyonSayisi = (int)(ViewData["RezervasyonSayisi"] ?? 0);
+    var kullanimda = Model.Araclar.Count > 0 || rezervasyonSayisi > 0;
+}
+
+<div class="yonetim-ust anim-giris">
+    <div>
+        <div class="ust-baslik mb-2">Şubeler</div>
+        <h1 class="yonetim-baslik">Şube Sil</h1>
+    </div>
+</div>
+
+<div class="yonetim-kart yonetim-form anim-giris anim-gecikme-1">
+    @if (kullanimda)
+    {
+        <div class="sil-uyari" role="alert">
+            Bu şube kullanımda: <strong>@Model.Araclar.Count araç</strong> ve <strong>@rezervasyonSayisi rezervasyon</strong> bağlı.
+            Silebilmek için önce bu kayıtları başka bir şubeye taşıyın.
+        </div>
+    }
+    else
+    {
+        <div class="sil-uyari">Bu şubeyi silmek istediğinize emin misiniz? Bu işlem geri alınamaz.</div>
+    }
+
+    <dl class="detay-liste mb-4">
+        <dt>@Html.DisplayNameFor(m => m.Ad)</dt>
+        <dd>@Model.Ad</dd>
+        <dt>@Html.DisplayNameFor(m => m.Sehir)</dt>
+        <dd>@Model.Sehir</dd>
+        <dt>@Html.DisplayNameFor(m => m.Adres)</dt>
+        <dd>@Model.Adres</dd>
+    </dl>
+
+    <form asp-action="Sil" method="post" class="d-flex flex-wrap gap-2">
+        <input type="hidden" asp-for="Id" />
+        @if (!kullanimda)
+        {
+            <button type="submit" class="btn btn-sil"><i class="bi bi-trash me-2" aria-hidden="true"></i>Sil</button>
+        }
+        <a asp-action="Index" class="btn btn-cizgili">Vazgeç</a>
+    </form>
+</div>
