@@ -1,8 +1,35 @@
 @{
     ViewData["Title"] = "Yönetim Paneli";
+    Layout = "_YonetimLayout";
 }
 
-<section class="bolum">
-    <h1 class="bolum-baslik mb-3">Yönetim Paneli</h1>
-    <p class="text-secondary mb-0">Bu sayfayı yalnızca Admin rolündeki kullanıcılar görebilir. Kategori, şube ve araç yönetimi burada yer alacak.</p>
-</section>
+<div class="yonetim-ust anim-giris">
+    <div>
+        <div class="ust-baslik mb-2">Yönetim Paneli</div>
+        <h1 class="yonetim-baslik">Hoş geldiniz</h1>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-12 col-md-4 anim-giris anim-gecikme-1">
+        <a class="ozet-kart" asp-controller="Kategori" asp-action="Index">
+            <i class="bi bi-tags ozet-ikon" aria-hidden="true"></i>
+            <div class="ozet-sayi" data-say="@ViewData["KategoriSayisi"]">@ViewData["KategoriSayisi"]</div>
+            <div class="ozet-etiket">Kategori</div>
+        </a>
+    </div>
+    <div class="col-12 col-md-4 anim-giris anim-gecikme-2">
+        <a class="ozet-kart" asp-controller="Sube" asp-action="Index">
+            <i class="bi bi-geo-alt ozet-ikon" aria-hidden="true"></i>
+            <div class="ozet-sayi" data-say="@ViewData["SubeSayisi"]">@ViewData["SubeSayisi"]</div>
+            <div class="ozet-etiket">Şube</div>
+        </a>
+    </div>
+    <div class="col-12 col-md-4 anim-giris anim-gecikme-3">
+        <a class="ozet-kart koyu" asp-controller="Arac" asp-action="Index">
+            <i class="bi bi-car-front ozet-ikon" aria-hidden="true"></i>
+            <div class="ozet-sayi" data-say="@ViewData["AracSayisi"]">@ViewData["AracSayisi"]</div>
+            <div class="ozet-etiket">Araç</div>
+        </a>
+    </div>
+</div>

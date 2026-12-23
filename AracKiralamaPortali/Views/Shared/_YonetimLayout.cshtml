@@ -1,0 +1,26 @@
+@{
+    Layout = "_Layout";
+    // Hangi menü öğesinin seçili görüneceğini adres çubuğundaki controller adına göre buluyoruz.
+    var aktif = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Sinif(string ad) => aktif == ad ? "aktif" : "";
+}
+
+<div class="yonetim">
+    <aside class="yonetim-menu anim-giris">
+        <div class="yonetim-menu-baslik">Yönetim</div>
+        <nav aria-label="Yönetim menüsü">
+            <a asp-controller="Yonetim" asp-action="Index" class="@Sinif("Yonetim")"><i class="bi bi-grid-1x2" aria-hidden="true"></i><span>Özet</span></a>
+            <a asp-controller="Kategori" asp-action="Index" class="@Sinif("Kategori")"><i class="bi bi-tags" aria-hidden="true"></i><span>Kategoriler</span></a>
+            <a asp-controller="Sube" asp-action="Index" class="@Sinif("Sube")"><i class="bi bi-geo-alt" aria-hidden="true"></i><span>Şubeler</span></a>
+            <a asp-controller="Arac" asp-action="Index" class="@Sinif("Arac")"><i class="bi bi-car-front" aria-hidden="true"></i><span>Araçlar</span></a>
+        </nav>
+    </aside>
+
+    <div class="yonetim-icerik">
+        @RenderBody()
+    </div>
+</div>
+
+@section Scripts {
+    @await RenderSectionAsync("Scripts", required: false)
+}

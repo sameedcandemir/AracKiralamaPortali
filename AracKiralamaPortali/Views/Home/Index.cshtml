@@ -7,17 +7,17 @@
         <div class="container hero-icerik">
             <div class="row">
                 <div class="col-12 col-lg-7">
-                    <div class="ust-baslik mb-3">Çevrim İçi Araç Kiralama</div>
-                    <h1 class="hero-baslik mb-4">Yolculuğunuz,<br />standartlarınız kadar seçkin.</h1>
-                    <p class="hero-metin mb-4">Şubelerimizdeki araçları inceleyin, tarih aralığını seçin ve rezervasyonunuzu birkaç adımda oluşturun.</p>
-                    <div class="d-flex flex-wrap gap-2">
+                    <div class="ust-baslik mb-3 anim-giris">Çevrim İçi Araç Kiralama</div>
+                    <h1 class="hero-baslik mb-4 anim-giris anim-gecikme-1">Yolculuğunuz,<br />standartlarınız kadar seçkin.</h1>
+                    <p class="hero-metin mb-4 anim-giris anim-gecikme-2">Şubelerimizdeki araçları inceleyin, tarih aralığını seçin ve rezervasyonunuzu birkaç adımda oluşturun.</p>
+                    <div class="d-flex flex-wrap gap-2 anim-giris anim-gecikme-3">
                         <a href="#hizmetler" class="btn btn-vurgu">Hizmetlerimiz</a>
                         <a href="#nasil-calisir" class="btn btn-outline-light rounded-0 px-4">Nasıl Çalışır?</a>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="hero-alt">
+        <div class="hero-alt anim-giris anim-gecikme-4">
             <div class="container">
                 <div class="row text-center text-md-start">
                     <div class="col-12 col-md-4 py-3"><i class="bi bi-arrow-left-right me-2 text-vurgu"></i>Şubeden şubeye iade</div>
@@ -30,7 +30,7 @@
 }
 
 <section id="hizmetler" class="bolum">
-    <div class="row align-items-end mb-5 g-3">
+    <div class="row align-items-end mb-5 g-3 reveal">
         <div class="col-12 col-lg-7">
             <div class="ust-baslik mb-2">Hizmetlerimiz</div>
             <h2 class="bolum-baslik mb-0">Kiralama sürecinin tamamı tek bir yerde.</h2>
@@ -41,7 +41,7 @@
     </div>
 
     <div class="row g-3">
-        <div class="col-12 col-lg-7">
+        <div class="col-12 col-lg-7 reveal">
             <div class="kutu kutu-filo">
                 <div class="kutu-icerik">
                     <div class="hizmet-no">01</div>
@@ -56,7 +56,7 @@
             </div>
         </div>
         <div class="col-12 col-lg-5 d-flex flex-column gap-3">
-            <div class="kutu kutu-acik flex-fill">
+            <div class="kutu kutu-acik flex-fill reveal" style="--gecikme: .1s">
                 <i class="bi bi-geo-alt kutu-ikon"></i>
                 <div class="kutu-icerik">
                     <div class="hizmet-no">02</div>
@@ -64,7 +64,7 @@
                     <p class="kutu-metin">Aracı bir şubeden teslim alıp farklı bir şubeye iade edebilirsiniz.</p>
                 </div>
             </div>
-            <div class="kutu kutu-vurgu flex-fill">
+            <div class="kutu kutu-vurgu flex-fill reveal" style="--gecikme: .2s">
                 <i class="bi bi-receipt kutu-ikon"></i>
                 <div class="kutu-icerik">
                     <div class="hizmet-no">03</div>
@@ -77,20 +77,22 @@
 </section>
 
 <section id="nasil-calisir" class="bolum bolum-koyu">
-    <div class="ust-baslik mb-2">Nasıl Çalışır?</div>
-    <h2 class="bolum-baslik text-white mb-5">Üç adımda yola çıkın.</h2>
+    <div class="reveal">
+        <div class="ust-baslik mb-2">Nasıl Çalışır?</div>
+        <h2 class="bolum-baslik text-white mb-5">Üç adımda yola çıkın.</h2>
+    </div>
     <div class="row g-0 adimlar">
-        <div class="col-12 col-md-4 adim">
+        <div class="col-12 col-md-4 adim reveal">
             <div class="adim-no">1</div>
             <h3 class="hizmet-baslik text-white">Aracınızı seçin</h3>
             <p class="text-white-50 mb-0">Kategori, şube ve fiyata göre araçları filtreleyin.</p>
         </div>
-        <div class="col-12 col-md-4 adim">
+        <div class="col-12 col-md-4 adim reveal" style="--gecikme: .12s">
             <div class="adim-no">2</div>
             <h3 class="hizmet-baslik text-white">Tarihleri belirleyin</h3>
             <p class="text-white-50 mb-0">Alış ve iade tarihlerini ve şubelerini seçin.</p>
         </div>
-        <div class="col-12 col-md-4 adim">
+        <div class="col-12 col-md-4 adim reveal" style="--gecikme: .24s">
             <div class="adim-no">3</div>
             <h3 class="hizmet-baslik text-white">Rezervasyon yapın</h3>
             <p class="text-white-50 mb-0">Rezervasyonunuz onaylandığında aracınız sizi bekler.</p>
