@@ -1,0 +1,79 @@
+@model RezervasyonViewModel
+@{
+    ViewData["Title"] = "Rezervasyon";
+    var arac = (Arac)ViewData["Arac"]!;
+    var subeler = (SelectList)ViewData["Subeler"]!;
+    var bugun = DateTime.Today.ToString("yyyy-MM-dd");
+}
+
+@section Hero {
+    <section class="sayfa-ust pb-4">
+        <div class="container">
+            <div class="ust-baslik mb-2 anim-giris">Rezervasyon</div>
+            <h1 class="sayfa-ust-baslik mb-0 anim-giris anim-gecikme-1">@arac.Marka @arac.Model</h1>
+        </div>
+    </section>
+}
+
+<div class="row g-4 g-xl-5 mt-1">
+    <div class="col-12 col-lg-5 order-lg-2">
+        <aside class="ozet-arac anim-giris" aria-label="Seçilen araç">
+            <div class="arac-buyuk"><partial name="_AracGorsel" model="arac" /></div>
+            <div class="p-4">
+                <div class="fw-semibold fs-5">@arac.Marka @arac.Model</div>
+                <div class="text-secondary small mb-3">@arac.Yil · @arac.Vites · @arac.YakitTuru · @arac.Kategori?.Ad</div>
+                <dl class="ozet-liste">
+                    <dt>Alış şubesi</dt>
+                    <dd>@arac.Sube?.Ad, @arac.Sube?.Sehir</dd>
+                    <dt>Günlük ücret</dt>
+                    <dd>@Bicim.Para(arac.GunlukUcret)</dd>
+                </dl>
+            </div>
+        </aside>
+    </div>
+
+    <div class="col-12 col-lg-7 order-lg-1">
+        <div class="yonetim-kart yonetim-form anim-giris anim-gecikme-1">
+            <form asp-action="Olustur" method="post" data-ucret-hesapla data-gunluk="@arac.GunlukUcret.ToString(System.Globalization.CultureInfo.InvariantCulture)">
+                <div asp-validation-summary="ModelOnly" class="hesap-hata" role="alert"></div>
+                <input type="hidden" asp-for="AracId" />
+
+                <div class="row">
+                    <div class="col-12 col-sm-6 mb-3">
+                        <label asp-for="BaslangicTarihi" class="form-label"></label>
+                        <input asp-for="BaslangicTarihi" class="form-control" min="@bugun" data-tarih="baslangic" />
+                        <span asp-validation-for="BaslangicTarihi" class="text-danger small"></span>
+                    </div>
+                    <div class="col-12 col-sm-6 mb-3">
+                        <label asp-for="BitisTarihi" class="form-label"></label>
+                        <input asp-for="BitisTarihi" class="form-control" min="@bugun" data-tarih="bitis" />
+                        <span asp-validation-for="BitisTarihi" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="IadeSubeId" class="form-label"></label>
+                    <select asp-for="IadeSubeId" class="form-select" asp-items="subeler"><option value="">Seçin</option></select>
+                    <span asp-validation-for="IadeSubeId" class="text-danger small"></span>
+                    <div class="form-text">Aracı farklı bir şubeye de iade edebilirsiniz.</div>
+                </div>
+
+                <div class="ucret-ozet" aria-live="polite">
+                    <div><span class="text-secondary">Süre</span><strong data-gun>—</strong></div>
+                    <div><span class="text-secondary">Toplam ücret</span><strong class="ucret-toplam" data-toplam>—</strong></div>
+                </div>
+
+                <p class="small text-secondary my-3">Rezervasyonunuz yönetici onayından sonra kesinleşir. Ücret, aracı teslim alırken şubede ödenir.</p>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="submit" class="btn btn-vurgu"><i class="bi bi-calendar2-check me-2" aria-hidden="true"></i>Rezervasyonu Oluştur</button>
+                    <a asp-controller="Filo" asp-action="Detay" asp-route-id="@arac.Id" class="btn btn-cizgili">Vazgeç</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -27,6 +27,41 @@ document.querySelectorAll("input[type=file][data-onizleme]").forEach(function (a
     });
 });
 
+// Rezervasyon formu: tarihler değiştikçe gün sayısı ve toplam ücret anında hesaplanır.
+// (Bu yalnızca bilgi içindir; kaydedilen ücreti sunucu yeniden hesaplar.)
+document.querySelectorAll("form[data-ucret-hesapla]").forEach(function (form) {
+    const gunluk = Number(form.dataset.gunluk);
+    const baslangic = form.querySelector("[data-tarih=baslangic]");
+    const bitis = form.querySelector("[data-tarih=bitis]");
+    const gunAlani = form.querySelector("[data-gun]");
+    const toplamAlani = form.querySelector("[data-toplam]");
+    const para = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 2 });
+
+    function hesapla() {
+        const b = baslangic.valueAsDate;
+        const s = bitis.valueAsDate;
+        const gun = b && s ? Math.round((s - b) / 86400000) : 0;
+
+        if (gun > 0) {
+            gunAlani.textContent = gun + " gün";
+            toplamAlani.textContent = para.format(gun * gunluk) + " ₺";
+            toplamAlani.classList.remove("guncellendi");
+            void toplamAlani.offsetWidth; // animasyonu yeniden başlatmak için
+            toplamAlani.classList.add("guncellendi");
+        } else {
+            gunAlani.textContent = "—";
+            toplamAlani.textContent = "—";
+        }
+
+        // İade tarihi alış tarihinden önce seçilemesin
+        if (baslangic.value) bitis.min = baslangic.value;
+    }
+
+    baslangic.addEventListener("change", hesapla);
+    bitis.addEventListener("change", hesapla);
+    hesapla();
+});
+
 // Kaydırınca görünme: ".reveal" sınıflı öğe ekrana girince "gorundu" sınıfı eklenir,
 // CSS'teki geçiş animasyonu da böylece başlar.
 (function () {

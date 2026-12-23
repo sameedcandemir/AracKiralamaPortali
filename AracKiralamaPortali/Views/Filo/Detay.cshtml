@@ -113,6 +113,18 @@
                 {
                     <div class="musaitlik-sonuc dolu" role="status"><i class="bi bi-x-circle" aria-hidden="true"></i>Seçtiğiniz tarihlerde araç dolu. Başka tarih deneyin.</div>
                 }
+
+                @if (musait != false)
+                {
+                    <a asp-controller="Rezervasyon" asp-action="Olustur" asp-route-aracId="@Model.Id"
+                       asp-route-baslangic="@(musait == true ? baslangic?.ToString("yyyy-MM-dd") : null)"
+                       asp-route-bitis="@(musait == true ? bitis?.ToString("yyyy-MM-dd") : null)"
+                       class="btn btn-vurgu w-100 mt-3"><i class="bi bi-calendar2-check me-2" aria-hidden="true"></i>Rezervasyon Yap</a>
+                    @if (User.Identity?.IsAuthenticated != true)
+                    {
+                        <p class="small text-secondary text-center mt-2 mb-0">Rezervasyon için giriş yapmanız istenecek.</p>
+                    }
+                }
             }
         </aside>
     </div>

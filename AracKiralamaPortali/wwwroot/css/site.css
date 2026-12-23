@@ -1104,3 +1104,33 @@ a.ozet-kart:hover {
 .musaitlik-sonuc.musait { background: #e8f5ee; color: #14532d; border-left: 3px solid #16a34a; }
 .musaitlik-sonuc.dolu { background: #fbeaec; color: #881337; border-left: 3px solid #be123c; }
 .musaitlik-toplam { margin-top: .35rem; font-size: .9rem; }
+
+/* =========================================================
+   Rezervasyon formu
+   ========================================================= */
+.ozet-arac { background: #fff; border: 1px solid #e4e4e7; }
+@media (min-width: 992px) { .ozet-arac { position: sticky; top: 6rem; } }
+
+.ozet-liste { display: grid; grid-template-columns: auto 1fr; gap: .5rem 1rem; margin: 0; font-size: .9rem; }
+.ozet-liste dt { color: #71717a; font-weight: 500; }
+.ozet-liste dd { margin: 0; font-weight: 600; text-align: right; }
+
+.ucret-ozet {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--ak-siyah);
+  color: #fff;
+}
+
+.ucret-ozet > div { padding: 1.1rem 1.25rem; display: flex; flex-direction: column; gap: .25rem; }
+.ucret-ozet > div + div { border-left: 1px solid rgba(255, 255, 255, .12); }
+.ucret-ozet .text-secondary { color: rgba(255, 255, 255, .55) !important; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+.ucret-ozet strong { font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; }
+.ucret-toplam { color: var(--ak-vurgu); }
+
+@keyframes vurgula {
+  from { transform: scale(1.08); }
+  to   { transform: none; }
+}
+
+.ucret-toplam.guncellendi { display: inline-block; animation: vurgula .35s cubic-bezier(.2, .7, .2, 1); transform-origin: left center; }
