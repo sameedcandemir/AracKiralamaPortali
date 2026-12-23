@@ -1,0 +1,55 @@
+@model List<Kategori>
+@{
+    ViewData["Title"] = "Kategoriler";
+    Layout = "_YonetimLayout";
+}
+
+<div class="yonetim-ust anim-giris">
+    <div>
+        <div class="ust-baslik mb-2">Yönetim</div>
+        <h1 class="yonetim-baslik">Kategoriler</h1>
+    </div>
+    <a asp-action="Ekle" class="btn btn-vurgu"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Yeni Kategori</a>
+</div>
+
+<form method="get" class="yonetim-filtre anim-giris anim-gecikme-1" role="search">
+    <label for="arama" class="visually-hidden">Kategori ara</label>
+    <input id="arama" name="arama" value="@ViewData["Arama"]" class="form-control" placeholder="Kategori adıyla ara" />
+    <button type="submit" class="btn btn-cizgili"><i class="bi bi-search me-2" aria-hidden="true"></i>Ara</button>
+</form>
+
+<div class="yonetim-kart p-0 anim-giris anim-gecikme-2">
+    <div class="table-responsive">
+        <table class="table yonetim-tablo">
+            <thead>
+                <tr>
+                    <th>Kategori</th>
+                    <th>Açıklama</th>
+                    <th>Araç</th>
+                    <th class="text-end">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr><td colspan="4"><div class="bos-durum"><i class="bi bi-tags" aria-hidden="true"></i>Kategori bulunamadı.</div></td></tr>
+                }
+                @foreach (var kategori in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@kategori.Ad</td>
+                        <td class="text-secondary">@kategori.Aciklama</td>
+                        <td>@kategori.Araclar.Count</td>
+                        <td>
+                            <div class="islemler">
+                                <a asp-action="Detay" asp-route-id="@kategori.Id" class="islem" title="Detay" aria-label="@kategori.Ad detay"><i class="bi bi-eye" aria-hidden="true"></i></a>
+                                <a asp-action="Duzenle" asp-route-id="@kategori.Id" class="islem" title="Düzenle" aria-label="@kategori.Ad düzenle"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+                                <a asp-action="Sil" asp-route-id="@kategori.Id" class="islem sil" title="Sil" aria-label="@kategori.Ad sil"><i class="bi bi-trash" aria-hidden="true"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

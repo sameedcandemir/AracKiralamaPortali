@@ -1,0 +1,41 @@
+@model Kategori
+@{
+    ViewData["Title"] = Model.Ad;
+    Layout = "_YonetimLayout";
+}
+
+<div class="yonetim-ust anim-giris">
+    <div>
+        <div class="ust-baslik mb-2">Kategoriler</div>
+        <h1 class="yonetim-baslik">@Model.Ad</h1>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="Duzenle" asp-route-id="@Model.Id" class="btn btn-vurgu"><i class="bi bi-pencil me-2" aria-hidden="true"></i>Düzenle</a>
+        <a asp-action="Index" class="btn btn-cizgili">Listeye Dön</a>
+    </div>
+</div>
+
+<div class="yonetim-kart anim-giris anim-gecikme-1">
+    <dl class="detay-liste">
+        <dt>@Html.DisplayNameFor(m => m.Ad)</dt>
+        <dd>@Model.Ad</dd>
+        <dt>@Html.DisplayNameFor(m => m.Aciklama)</dt>
+        <dd>@(string.IsNullOrEmpty(Model.Aciklama) ? "—" : Model.Aciklama)</dd>
+        <dt>Araçlar</dt>
+        <dd>
+            @if (Model.Araclar.Count == 0)
+            {
+                <span class="text-secondary">Bu kategoride araç yok.</span>
+            }
+            else
+            {
+                <ul class="mb-0 ps-3">
+                    @foreach (var arac in Model.Araclar.OrderBy(a => a.Marka))
+                    {
+                        <li>@arac.Marka @arac.Model <span class="text-secondary">(@arac.Plaka)</span></li>
+                    }
+                </ul>
+            }
+        </dd>
+    </dl>
+</div>

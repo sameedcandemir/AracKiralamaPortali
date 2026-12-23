@@ -1,0 +1,41 @@
+@model Kategori
+@{
+    ViewData["Title"] = "Kategori Sil";
+    Layout = "_YonetimLayout";
+}
+
+<div class="yonetim-ust anim-giris">
+    <div>
+        <div class="ust-baslik mb-2">Kategoriler</div>
+        <h1 class="yonetim-baslik">Kategori Sil</h1>
+    </div>
+</div>
+
+<div class="yonetim-kart yonetim-form anim-giris anim-gecikme-1">
+    @if (Model.Araclar.Count > 0)
+    {
+        <div class="sil-uyari" role="alert">
+            Bu kategoride <strong>@Model.Araclar.Count araç</strong> var. Kategoriyi silebilmek için önce araçları başka bir kategoriye taşıyın.
+        </div>
+    }
+    else
+    {
+        <div class="sil-uyari">Bu kategoriyi silmek istediğinize emin misiniz? Bu işlem geri alınamaz.</div>
+    }
+
+    <dl class="detay-liste mb-4">
+        <dt>@Html.DisplayNameFor(m => m.Ad)</dt>
+        <dd>@Model.Ad</dd>
+        <dt>@Html.DisplayNameFor(m => m.Aciklama)</dt>
+        <dd>@(string.IsNullOrEmpty(Model.Aciklama) ? "—" : Model.Aciklama)</dd>
+    </dl>
+
+    <form asp-action="Sil" method="post" class="d-flex flex-wrap gap-2">
+        <input type="hidden" asp-for="Id" />
+        @if (Model.Araclar.Count == 0)
+        {
+            <button type="submit" class="btn btn-sil"><i class="bi bi-trash me-2" aria-hidden="true"></i>Sil</button>
+        }
+        <a asp-action="Index" class="btn btn-cizgili">Vazgeç</a>
+    </form>
+</div>
