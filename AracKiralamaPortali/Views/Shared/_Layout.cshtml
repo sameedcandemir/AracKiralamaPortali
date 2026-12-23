@@ -17,9 +17,13 @@
     <link rel="stylesheet" href="~/AracKiralamaPortali.styles.css" asp-append-version="true" />
 </head>
 <body class="d-flex flex-column min-vh-100">
+    @{
+        // Yönetim sayfaları (_YonetimLayout) tam genişlik kullanır; menü ve alt bilgi de içerikle hizalı olsun.
+        var kapsayici = ViewData["GenisSayfa"] is true ? "container-fluid genis-sayfa" : "container";
+    }
     <header class="sticky-top">
         <nav class="navbar navbar-expand-md navbar-dark site-navbar">
-            <div class="container">
+            <div class="@kapsayici">
                 <a class="navbar-brand marka" asp-area="" asp-controller="Home" asp-action="Index">
                     ARAÇ<span class="text-vurgu">KİRALAMA</span>
                 </a>
@@ -48,7 +52,7 @@
     @if (TempData["Mesaj"] != null)
     {
         <div class="site-mesaj" role="status">
-            <div class="container py-3">
+            <div class="@kapsayici py-3">
                 <i class="bi bi-check-circle me-2 text-vurgu" aria-hidden="true"></i>@TempData["Mesaj"]
             </div>
         </div>
@@ -57,7 +61,7 @@
     @if (TempData["Hata"] != null)
     {
         <div class="site-mesaj hata" role="alert">
-            <div class="container py-3">
+            <div class="@kapsayici py-3">
                 <i class="bi bi-exclamation-triangle me-2 text-danger" aria-hidden="true"></i>@TempData["Hata"]
             </div>
         </div>
@@ -65,14 +69,14 @@
 
     @await RenderSectionAsync("Hero", required: false)
 
-    <div class="container flex-grow-1">
+    <div class="@kapsayici flex-grow-1">
         <main role="main" class="py-4">
             @RenderBody()
         </main>
     </div>
 
     <footer class="site-footer mt-auto">
-        <div class="container py-5">
+        <div class="@kapsayici py-5">
             <div class="row g-4">
                 <div class="col-12 col-md-6">
                     <div class="marka mb-2">ARAÇ<span class="text-vurgu">KİRALAMA</span></div>
@@ -96,7 +100,7 @@
             </div>
         </div>
         <div class="footer-alt">
-            <div class="container py-3 small text-white-50">&copy; 2026 Araç Kiralama Portalı</div>
+            <div class="@kapsayici py-3 small text-white-50">&copy; 2026 Araç Kiralama Portalı</div>
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

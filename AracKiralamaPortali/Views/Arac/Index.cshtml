@@ -40,8 +40,7 @@
                 <tr>
                     <th>Araç</th>
                     <th>Plaka</th>
-                    <th>Kategori</th>
-                    <th>Şube</th>
+                    <th>Kategori / Şube</th>
                     <th>Günlük</th>
                     <th>Durum</th>
                     <th class="text-end">İşlemler</th>
@@ -50,7 +49,7 @@
             <tbody>
                 @if (Model.Count == 0)
                 {
-                    <tr><td colspan="7"><div class="bos-durum"><i class="bi bi-car-front" aria-hidden="true"></i>Araç bulunamadı.</div></td></tr>
+                    <tr><td colspan="6"><div class="bos-durum"><i class="bi bi-car-front" aria-hidden="true"></i>Araç bulunamadı.</div></td></tr>
                 }
                 @foreach (var arac in Model)
                 {
@@ -58,15 +57,17 @@
                         <td>
                             <div class="d-flex align-items-center gap-3">
                                 <div class="arac-kucuk"><partial name="_AracGorsel" model="arac" /></div>
-                                <div>
+                                <div class="text-nowrap">
                                     <div class="fw-semibold">@arac.Marka @arac.Model</div>
                                     <div class="small text-secondary">@arac.Yil · @arac.YakitTuru · @arac.Vites</div>
                                 </div>
                             </div>
                         </td>
                         <td class="text-nowrap">@arac.Plaka</td>
-                        <td>@arac.Kategori?.Ad</td>
-                        <td>@arac.Sube?.Ad</td>
+                        <td class="text-nowrap">
+                            <div>@arac.Kategori?.Ad</div>
+                            <div class="small text-secondary">@arac.Sube?.Ad</div>
+                        </td>
                         <td class="text-nowrap fw-semibold">@Bicim.Para(arac.GunlukUcret)</td>
                         <td><span class="@Bicim.Rozet(arac.Durum)">@Bicim.Ad(arac.Durum)</span></td>
                         <td>

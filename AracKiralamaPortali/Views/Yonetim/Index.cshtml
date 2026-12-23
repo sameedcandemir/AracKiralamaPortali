@@ -44,8 +44,8 @@
 </div>
 
 <div class="row g-4">
-    <div class="col-12 col-xl-8 reveal">
-        <div class="yonetim-kart p-0 h-100">
+    <div class="col-12 reveal">
+        <div class="yonetim-kart p-0">
             <div class="kart-baslik">
                 <h2>Son rezervasyonlar</h2>
                 <a asp-controller="RezervasyonYonetimi" asp-action="Index">Tümü<i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
@@ -63,7 +63,7 @@
                             {
                                 <tr>
                                     <td class="text-secondary">#@r.Id</td>
-                                    <td>
+                                    <td class="text-nowrap">
                                         <div class="fw-semibold">@r.Kullanici?.Ad @r.Kullanici?.Soyad</div>
                                         <div class="small text-secondary">@r.Arac?.Marka @r.Arac?.Model</div>
                                     </td>
@@ -79,8 +79,8 @@
         </div>
     </div>
 
-    <div class="col-12 col-xl-4 d-flex flex-column gap-4">
-        <div class="yonetim-kart reveal" style="--gecikme: .1s">
+    <div class="col-12 col-md-5">
+        <div class="yonetim-kart h-100 reveal" style="--gecikme: .1s">
             <h2 class="kart-alt-baslik">Filo durumu</h2>
             <ul class="filo-durum">
                 <li><span class="rozet rozet-yesil">Müsait</span><strong>@Model.MusaitArac</strong></li>
@@ -89,8 +89,10 @@
             </ul>
             <p class="small text-secondary mb-0 mt-3">@Model.AracSayisi araç · @Model.KategoriSayisi kategori · @Model.SubeSayisi şube</p>
         </div>
+    </div>
 
-        <div class="yonetim-kart reveal" style="--gecikme: .2s">
+    <div class="col-12 col-md-7">
+        <div class="yonetim-kart h-100 reveal" style="--gecikme: .2s">
             <h2 class="kart-alt-baslik">Önümüzdeki 7 gün teslimler</h2>
             @if (Model.YaklasanTeslimler.Count == 0)
             {

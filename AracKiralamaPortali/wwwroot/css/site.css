@@ -1264,3 +1264,30 @@ button.islem { background: transparent; cursor: pointer; }
   .site-navbar .navbar-nav .nav-link { padding: .7rem 0; }
   .site-navbar .nav-link::after { left: 0; right: 0; }
 }
+
+/* =========================================================
+   Hata düzeltmeleri (9. hafta gözden geçirme)
+   ========================================================= */
+
+/* Telefonda yönetim sayfaları yana taşıyordu: grid sütunu içerikten (geniş tablo) daralamıyordu.
+   minmax(0, 1fr) ve min-width: 0 ile sütun ekrana sığar, tablo kendi içinde kayar. */
+.yonetim { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 992px) { .yonetim { grid-template-columns: 232px minmax(0, 1fr); } }
+.yonetim-icerik { min-width: 0; }
+
+/* Fotoğrafsız araç kartında marka yazısı bağlantı gibi (mavi, altı çizili) görünüyordu */
+.arac-kart-gorsel { color: inherit; text-decoration: none; }
+
+/* Özet kartlarında "12.900 ₺" sığmayıp ₺ alt satıra düşüyordu */
+.ozet-kart .ozet-sayi { white-space: nowrap; font-size: clamp(1.7rem, 2.3vw, 2.4rem); }
+
+/* Yönetim tablolarında küçük görsel biraz daha dar olsun (sütunlar sığsın) */
+.yonetim-tablo .arac-kucuk { width: 64px; height: 44px; flex-basis: 64px; }
+
+/* Yönetim sayfaları: tam genişlik, ama çok geniş ekranda okunur kalsın */
+.genis-sayfa { max-width: 1600px; padding-left: 1rem; padding-right: 1rem; }
+@media (min-width: 992px) { .genis-sayfa { padding-left: 2rem; padding-right: 2rem; } }
+
+.yonetim-tablo thead th,
+.yonetim-tablo tbody td,
+.yonetim-tablo tfoot td { padding-left: .8rem; padding-right: .8rem; }

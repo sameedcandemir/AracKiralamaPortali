@@ -1,5 +1,7 @@
 @{
     Layout = "_Layout";
+    // Yönetim sayfaları solda menü olduğu için ekranın tamamını kullanır (_Layout bu değere bakar).
+    ViewData["GenisSayfa"] = true;
     // Hangi menü öğesinin seçili görüneceğini adres çubuğundaki controller adına göre buluyoruz.
     var aktif = ViewContext.RouteData.Values["controller"]?.ToString();
     string Sinif(string ad) => aktif == ad ? "aktif" : "";

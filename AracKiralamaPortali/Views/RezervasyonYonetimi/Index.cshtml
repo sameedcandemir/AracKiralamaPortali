@@ -38,42 +38,38 @@
         <table class="table yonetim-tablo">
             <thead>
                 <tr>
-                    <th>No</th>
                     <th>Müşteri</th>
-                    <th>Araç</th>
+                    <th>Araç ve Şube</th>
                     <th>Tarih</th>
-                    <th>Şube</th>
                     <th>Tutar</th>
-                    <th>Durum</th>
-                    <th class="text-end">İşlemler</th>
+                    <th>Durum ve İşlem</th>
                 </tr>
             </thead>
             <tbody>
                 @if (Model.Count == 0)
                 {
-                    <tr><td colspan="8"><div class="bos-durum"><i class="bi bi-calendar2" aria-hidden="true"></i>Rezervasyon bulunamadı.</div></td></tr>
+                    <tr><td colspan="5"><div class="bos-durum"><i class="bi bi-calendar2" aria-hidden="true"></i>Rezervasyon bulunamadı.</div></td></tr>
                 }
                 @foreach (var r in Model)
                 {
                     <tr class="@(r.Durum == RezervasyonDurumu.Beklemede ? "satir-bekliyor" : "")">
-                        <td class="text-secondary">#@r.Id</td>
-                        <td>
+                        <td class="text-nowrap">
+                            <div class="small text-secondary">#@r.Id</div>
                             <div class="fw-semibold">@r.Kullanici?.Ad @r.Kullanici?.Soyad</div>
                             <div class="small text-secondary">@r.Kullanici?.Email</div>
                         </td>
-                        <td>
-                            <div class="fw-semibold">@r.Arac?.Marka @r.Arac?.Model</div>
-                            <div class="small text-secondary">@r.Arac?.Plaka</div>
+                        <td class="text-nowrap">
+                            <div class="fw-semibold">@r.Arac?.Marka @r.Arac?.Model <span class="small text-secondary fw-normal">@r.Arac?.Plaka</span></div>
+                            <div class="small text-secondary">@r.AlisSube?.Ad → @r.IadeSube?.Ad</div>
                         </td>
                         <td class="text-nowrap">
                             @Bicim.Tarih(r.BaslangicTarihi) – @Bicim.Tarih(r.BitisTarihi)
                             <div class="small text-secondary">@Ucret.GunSayisi(r.BaslangicTarihi, r.BitisTarihi) gün</div>
                         </td>
-                        <td class="small">@r.AlisSube?.Ad<br /><span class="text-secondary">→ @r.IadeSube?.Ad</span></td>
                         <td class="text-nowrap fw-semibold">@Bicim.Para(r.ToplamUcret)</td>
-                        <td><span class="@Bicim.Rozet(r.Durum)">@Bicim.Ad(r.Durum)</span></td>
                         <td>
-                            <div class="islemler">
+                            <div class="islemler justify-content-start align-items-center">
+                                <span class="@Bicim.Rozet(r.Durum) me-1">@Bicim.Ad(r.Durum)</span>
                                 @if (r.Durum == RezervasyonDurumu.Beklemede)
                                 {
                                     <form asp-action="Onayla" asp-route-id="@r.Id" method="post">
