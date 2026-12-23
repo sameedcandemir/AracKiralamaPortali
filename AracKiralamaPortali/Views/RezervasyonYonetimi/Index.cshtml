@@ -1,0 +1,102 @@
+@model List<Rezervasyon>
+@{
+    ViewData["Title"] = "Rezervasyonlar";
+    Layout = "_YonetimLayout";
+    var sayilar = (Dictionary<RezervasyonDurumu, int>)ViewData["Sayilar"]!;
+    var seciliDurum = ViewData["SeciliDurum"] as RezervasyonDurumu?;
+    var bugun = DateOnly.FromDateTime(DateTime.Today);
+    int Sayi(RezervasyonDurumu d) => sayilar.TryGetValue(d, out var s) ? s : 0;
+}
+
+<div class="yonetim-ust anim-giris">
+    <div>
+        <div class="ust-baslik mb-2">Yönetim</div>
+        <h1 class="yonetim-baslik">Rezervasyonlar</h1>
+    </div>
+</div>
+
+<nav class="durum-sekmeleri anim-giris anim-gecikme-1" aria-label="Duruma göre süz">
+    <a asp-action="Index" asp-route-arama="@ViewData["Arama"]" class="@(seciliDurum == null ? "aktif" : "")">Tümü <span>@sayilar.Values.Sum()</span></a>
+    @foreach (RezervasyonDurumu d in Enum.GetValues<RezervasyonDurumu>())
+    {
+        <a asp-action="Index" asp-route-durum="@d" asp-route-arama="@ViewData["Arama"]" class="@(seciliDurum == d ? "aktif" : "")">@Bicim.Ad(d) <span>@Sayi(d)</span></a>
+    }
+</nav>
+
+<form method="get" class="yonetim-filtre anim-giris anim-gecikme-1" role="search">
+    @if (seciliDurum != null)
+    {
+        <input type="hidden" name="durum" value="@seciliDurum" />
+    }
+    <label for="arama" class="visually-hidden">Ara</label>
+    <input id="arama" name="arama" value="@ViewData["Arama"]" class="form-control" placeholder="Müşteri adı, e-posta veya plaka" />
+    <button type="submit" class="btn btn-cizgili"><i class="bi bi-search me-2" aria-hidden="true"></i>Ara</button>
+</form>
+
+<div class="yonetim-kart p-0 anim-giris anim-gecikme-2">
+    <div class="table-responsive">
+        <table class="table yonetim-tablo">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Müşteri</th>
+                    <th>Araç</th>
+                    <th>Tarih</th>
+                    <th>Şube</th>
+                    <th>Tutar</th>
+                    <th>Durum</th>
+                    <th class="text-end">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr><td colspan="8"><div class="bos-durum"><i class="bi bi-calendar2" aria-hidden="true"></i>Rezervasyon bulunamadı.</div></td></tr>
+                }
+                @foreach (var r in Model)
+                {
+                    <tr class="@(r.Durum == RezervasyonDurumu.Beklemede ? "satir-bekliyor" : "")">
+                        <td class="text-secondary">#@r.Id</td>
+                        <td>
+                            <div class="fw-semibold">@r.Kullanici?.Ad @r.Kullanici?.Soyad</div>
+                            <div class="small text-secondary">@r.Kullanici?.Email</div>
+                        </td>
+                        <td>
+                            <div class="fw-semibold">@r.Arac?.Marka @r.Arac?.Model</div>
+                            <div class="small text-secondary">@r.Arac?.Plaka</div>
+                        </td>
+                        <td class="text-nowrap">
+                            @Bicim.Tarih(r.BaslangicTarihi) – @Bicim.Tarih(r.BitisTarihi)
+                            <div class="small text-secondary">@Ucret.GunSayisi(r.BaslangicTarihi, r.BitisTarihi) gün</div>
+                        </td>
+                        <td class="small">@r.AlisSube?.Ad<br /><span class="text-secondary">→ @r.IadeSube?.Ad</span></td>
+                        <td class="text-nowrap fw-semibold">@Bicim.Para(r.ToplamUcret)</td>
+                        <td><span class="@Bicim.Rozet(r.Durum)">@Bicim.Ad(r.Durum)</span></td>
+                        <td>
+                            <div class="islemler">
+                                @if (r.Durum == RezervasyonDurumu.Beklemede)
+                                {
+                                    <form asp-action="Onayla" asp-route-id="@r.Id" method="post">
+                                        <button type="submit" class="islem onayla" title="Onayla" aria-label="#@r.Id onayla"><i class="bi bi-check-lg" aria-hidden="true"></i></button>
+                                    </form>
+                                }
+                                @if (r.Durum == RezervasyonDurumu.Onaylandi && r.BaslangicTarihi <= bugun)
+                                {
+                                    <form asp-action="Tamamla" asp-route-id="@r.Id" method="post">
+                                        <button type="submit" class="islem" title="Tamamlandı (araç iade edildi)" aria-label="#@r.Id tamamla"><i class="bi bi-flag" aria-hidden="true"></i></button>
+                                    </form>
+                                }
+                                @if (Musaitlik.AraciMesgulEder(r.Durum))
+                                {
+                                    <form asp-action="Iptal" asp-route-id="@r.Id" method="post" onsubmit="return confirm('#@r.Id numaralı rezervasyon iptal edilsin mi?');">
+                                        <button type="submit" class="islem sil" title="İptal et" aria-label="#@r.Id iptal et"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                                    </form>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

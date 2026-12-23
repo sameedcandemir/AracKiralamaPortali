@@ -1174,3 +1174,41 @@ a.ozet-kart:hover {
 .rez-tutar { font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; }
 .rez-gecmis .rez-satir { opacity: .75; }
 .rez-gecmis .rez-satir:hover { opacity: 1; }
+
+/* =========================================================
+   Yönetim: rezervasyonlar
+   ========================================================= */
+.durum-sekmeleri {
+  display: flex;
+  gap: .25rem;
+  overflow-x: auto;
+  border-bottom: 1px solid #e4e4e7;
+  margin-bottom: 1.25rem;
+}
+
+.durum-sekmeleri a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  white-space: nowrap;
+  padding: .75rem 1rem;
+  min-height: 44px;
+  color: #52525b;
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color .2s ease, border-color .2s ease;
+}
+
+.durum-sekmeleri a:hover { color: var(--ak-siyah); }
+.durum-sekmeleri a.aktif { color: var(--ak-siyah); border-bottom-color: var(--ak-vurgu); font-weight: 600; }
+.durum-sekmeleri span { background: #f4f4f5; color: #52525b; font-size: .75rem; font-weight: 700; padding: .1rem .5rem; }
+.durum-sekmeleri a.aktif span { background: var(--ak-siyah); color: #fff; }
+
+.satir-bekliyor { box-shadow: inset 3px 0 0 var(--ak-vurgu); }
+
+.islemler form { display: inline; margin: 0; }
+button.islem { background: transparent; cursor: pointer; }
+.islem.onayla:hover { background: #e8f5ee; border-color: #bbe3c9; color: #166534; }
