@@ -1,0 +1,54 @@
+@model List<Rezervasyon>
+@{
+    ViewData["Title"] = "Rezervasyonlarım";
+    var bugun = DateOnly.FromDateTime(DateTime.Today);
+
+    // Yaklaşan: henüz bitmemiş, bekleyen veya onaylı rezervasyonlar. Geri kalanı geçmiş.
+    var yaklasanlar = Model.Where(r => r.BitisTarihi >= bugun && Musaitlik.AraciMesgulEder(r.Durum))
+                           .OrderBy(r => r.BaslangicTarihi).ToList();
+    var gecmis = Model.Except(yaklasanlar).ToList();
+}
+
+@section Hero {
+    <section class="sayfa-ust pb-4">
+        <div class="container">
+            <div class="ust-baslik mb-2 anim-giris">Hesabım</div>
+            <h1 class="sayfa-ust-baslik mb-2 anim-giris anim-gecikme-1">Rezervasyonlarım</h1>
+            <p class="sayfa-ust-metin mb-0 anim-giris anim-gecikme-2">@Model.Count rezervasyon · @yaklasanlar.Count yaklaşan</p>
+        </div>
+    </section>
+}
+
+@if (Model.Count == 0)
+{
+    <div class="bos-durum yonetim-kart mt-3 anim-giris">
+        <i class="bi bi-calendar2-plus" aria-hidden="true"></i>
+        Henüz rezervasyonunuz yok.<br />
+        <a asp-controller="Filo" asp-action="Index" class="btn btn-vurgu mt-3">Araçları İncele</a>
+    </div>
+}
+else
+{
+    <h2 class="detay-blok-baslik mt-4 mb-3">Yaklaşan</h2>
+    @if (yaklasanlar.Count == 0)
+    {
+        <p class="text-secondary">Yaklaşan rezervasyonunuz yok. <a asp-controller="Filo" asp-action="Index">Araçlara göz atın.</a></p>
+    }
+    <div class="rez-liste">
+        @for (var i = 0; i < yaklasanlar.Count; i++)
+        {
+            <div class="reveal" style="--gecikme: @(i * 0.06)s"><partial name="_RezervasyonSatiri" model="yaklasanlar[i]" /></div>
+        }
+    </div>
+
+    @if (gecmis.Count > 0)
+    {
+        <h2 class="detay-blok-baslik mt-5 mb-3">Geçmiş ve iptal edilenler</h2>
+        <div class="rez-liste rez-gecmis">
+            @foreach (var r in gecmis)
+            {
+                <div class="reveal"><partial name="_RezervasyonSatiri" model="r" /></div>
+            }
+        </div>
+    }
+}

@@ -1,0 +1,20 @@
+@model Rezervasyon
+@{
+    var gunSayisi = Ucret.GunSayisi(Model.BaslangicTarihi, Model.BitisTarihi);
+}
+
+<article class="rez-satir">
+    <div class="rez-gorsel"><partial name="_AracGorsel" model="Model.Arac" /></div>
+    <div class="rez-bilgi">
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+            <h3 class="rez-baslik">@Model.Arac?.Marka @Model.Arac?.Model</h3>
+            <span class="@Bicim.Rozet(Model.Durum)">@Bicim.Ad(Model.Durum)</span>
+        </div>
+        <div class="rez-tarih"><i class="bi bi-calendar3" aria-hidden="true"></i>@Bicim.Tarih(Model.BaslangicTarihi) – @Bicim.Tarih(Model.BitisTarihi) <span class="text-secondary">(@gunSayisi gün)</span></div>
+        <div class="rez-sube"><i class="bi bi-geo-alt" aria-hidden="true"></i>@Model.AlisSube?.Ad → @Model.IadeSube?.Ad</div>
+    </div>
+    <div class="rez-sag">
+        <div class="rez-tutar">@Bicim.Para(Model.ToplamUcret)</div>
+        <div class="small text-secondary">Rezervasyon no: #@Model.Id</div>
+    </div>
+</article>

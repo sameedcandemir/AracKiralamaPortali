@@ -40,4 +40,15 @@ public static class Bicim
             _ => "rozet rozet-sari"
         };
     }
+
+    public static string Rozet(RezervasyonDurumu durum)
+    {
+        return durum switch
+        {
+            RezervasyonDurumu.Beklemede => "rozet rozet-sari",
+            RezervasyonDurumu.Onaylandi => "rozet rozet-yesil",
+            RezervasyonDurumu.Iptal => "rozet rozet-kirmizi",
+            _ => "rozet rozet-gri"
+        };
+    }
 }

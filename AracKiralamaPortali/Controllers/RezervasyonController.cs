@@ -13,6 +13,22 @@ namespace AracKiralamaPortali.Controllers;
 [Authorize]
 public class RezervasyonController(AppDbContext context, UserManager<Kullanici> userManager) : Controller
 {
+    // Giriş yapan kullanıcının kendi rezervasyonları
+    public async Task<IActionResult> Rezervasyonlarim()
+    {
+        var kullaniciId = userManager.GetUserId(User);
+
+        var rezervasyonlar = await context.Rezervasyonlar
+            .Include(r => r.Arac).ThenInclude(a => a!.Kategori)
+            .Include(r => r.AlisSube)
+            .Include(r => r.IadeSube)
+            .Where(r => r.KullaniciId == kullaniciId)
+            .OrderByDescending(r => r.BaslangicTarihi)
+            .ToListAsync();
+
+        return View(rezervasyonlar);
+    }
+
     public async Task<IActionResult> Olustur(int aracId, DateOnly? baslangic, DateOnly? bitis)
     {
         var arac = await AraciGetir(aracId);
@@ -106,7 +122,7 @@ public class RezervasyonController(AppDbContext context, UserManager<Kullanici> 
         await context.SaveChangesAsync();
 
         TempData["Mesaj"] = $"Rezervasyonunuz alındı: {arac.Marka} {arac.Model}, toplam {Bicim.Para(rezervasyon.ToplamUcret)}. Yönetici onayından sonra kesinleşecek.";
-        return RedirectToAction("Detay", "Filo", new { id = arac.Id });
+        return RedirectToAction(nameof(Rezervasyonlarim));
     }
 
     private Task<Arac?> AraciGetir(int aracId)

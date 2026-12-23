@@ -1134,3 +1134,43 @@ a.ozet-kart:hover {
 }
 
 .ucret-toplam.guncellendi { display: inline-block; animation: vurgula .35s cubic-bezier(.2, .7, .2, 1); transform-origin: left center; }
+
+/* =========================================================
+   Rezervasyonlarım
+   ========================================================= */
+.rez-liste { display: flex; flex-direction: column; gap: .75rem; }
+
+.rez-satir {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 1rem 1.25rem;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #e4e4e7;
+  padding: 1rem;
+  transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+.rez-satir:hover { border-color: #d4d4d8; box-shadow: 0 18px 30px -28px rgba(0, 0, 0, .5); }
+
+@media (min-width: 768px) {
+  .rez-satir { grid-template-columns: 140px 1fr auto; }
+}
+
+.rez-gorsel { aspect-ratio: 4 / 3; overflow: hidden; background: var(--ak-siyah); }
+.rez-gorsel .arac-yer-tutucu i { font-size: 1.6rem; }
+.rez-gorsel .arac-yer-tutucu span { display: none; }
+
+.rez-baslik { font-size: 1.1rem; font-weight: 700; margin: 0; }
+.rez-tarih, .rez-sube { font-size: .9rem; color: #3f3f46; margin-top: .25rem; }
+.rez-tarih i, .rez-sube i { color: #7a5c12; margin-right: .4rem; }
+
+.rez-sag { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding-top: .75rem; border-top: 1px solid #f0f0f2; }
+
+@media (min-width: 768px) {
+  .rez-sag { grid-column: auto; flex-direction: column; align-items: flex-end; justify-content: center; padding-top: 0; border-top: 0; text-align: right; }
+}
+
+.rez-tutar { font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; }
+.rez-gecmis .rez-satir { opacity: .75; }
+.rez-gecmis .rez-satir:hover { opacity: 1; }
