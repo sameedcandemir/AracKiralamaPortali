@@ -16,5 +16,12 @@
     <div class="rez-sag">
         <div class="rez-tutar">@Bicim.Para(Model.ToplamUcret)</div>
         <div class="small text-secondary">Rezervasyon no: #@Model.Id</div>
+        @if (RezervasyonKurallari.MusteriIptalEdebilir(Model, DateOnly.FromDateTime(DateTime.Today)))
+        {
+            <form asp-controller="Rezervasyon" asp-action="Iptal" asp-route-id="@Model.Id" method="post"
+                  onsubmit="return confirm('#@Model.Id numaralı rezervasyonu iptal etmek istediğinize emin misiniz?');">
+                <button type="submit" class="btn btn-cizgili btn-sm"><i class="bi bi-x-lg me-1" aria-hidden="true"></i>İptal Et</button>
+            </form>
+        }
     </div>
 </article>

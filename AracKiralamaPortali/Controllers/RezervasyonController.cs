@@ -29,6 +29,36 @@ public class RezervasyonController(AppDbContext context, UserManager<Kullanici> 
         return View(rezervasyonlar);
     }
 
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Iptal(int id)
+    {
+        var kullaniciId = userManager.GetUserId(User);
+
+        // Yalnızca kendi rezervasyonu: başkasının numarası denenirse "bulunamadı" deriz.
+        var rezervasyon = await context.Rezervasyonlar
+            .Include(r => r.Arac)
+            .FirstOrDefaultAsync(r => r.Id == id && r.KullaniciId == kullaniciId);
+
+        if (rezervasyon == null)
+        {
+            return NotFound();
+        }
+
+        if (!RezervasyonKurallari.MusteriIptalEdebilir(rezervasyon, DateOnly.FromDateTime(DateTime.Today)))
+        {
+            TempData["Hata"] = "Bu rezervasyon iptal edilemez: başlamış, geçmiş ya da zaten kapanmış.";
+            return RedirectToAction(nameof(Rezervasyonlarim));
+        }
+
+        // Kayıt silinmez, durumu değişir; böylece geçmiş korunur ve tarih başkasına açılır.
+        rezervasyon.Durum = RezervasyonDurumu.Iptal;
+        await context.SaveChangesAsync();
+
+        TempData["Mesaj"] = $"#{rezervasyon.Id} numaralı rezervasyon ({rezervasyon.Arac?.Marka} {rezervasyon.Arac?.Model}) iptal edildi.";
+        return RedirectToAction(nameof(Rezervasyonlarim));
+    }
+
     public async Task<IActionResult> Olustur(int aracId, DateOnly? baslangic, DateOnly? bitis)
     {
         var arac = await AraciGetir(aracId);
