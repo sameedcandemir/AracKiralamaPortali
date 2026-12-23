@@ -1,3 +1,4 @@
+@model OzetViewModel
 @{
     ViewData["Title"] = "Yönetim Paneli";
     Layout = "_YonetimLayout";
@@ -6,30 +7,110 @@
 <div class="yonetim-ust anim-giris">
     <div>
         <div class="ust-baslik mb-2">Yönetim Paneli</div>
-        <h1 class="yonetim-baslik">Hoş geldiniz</h1>
+        <h1 class="yonetim-baslik">Özet</h1>
+    </div>
+    <div class="text-secondary small">@Bicim.Tarih(DateOnly.FromDateTime(DateTime.Today))</div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3 anim-giris anim-gecikme-1">
+        <a class="ozet-kart koyu" asp-controller="RezervasyonYonetimi" asp-action="Index" asp-route-durum="Beklemede">
+            <i class="bi bi-hourglass-split ozet-ikon" aria-hidden="true"></i>
+            <div class="ozet-sayi" data-say="@Model.BekleyenRezervasyon">@Model.BekleyenRezervasyon</div>
+            <div class="ozet-etiket">Onay bekleyen rezervasyon</div>
+        </a>
+    </div>
+    <div class="col-6 col-xl-3 anim-giris anim-gecikme-2">
+        <div class="ozet-kart">
+            <i class="bi bi-key ozet-ikon" aria-hidden="true"></i>
+            <div class="ozet-sayi" data-say="@Model.AktifKiralama">@Model.AktifKiralama</div>
+            <div class="ozet-etiket">Bugün müşteride olan araç</div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3 anim-giris anim-gecikme-3">
+        <div class="ozet-kart">
+            <i class="bi bi-cash-stack ozet-ikon" aria-hidden="true"></i>
+            <div class="ozet-sayi" data-say="@Math.Round(Model.BuAyGelir)" data-sonek=" ₺">@Bicim.Para(Model.BuAyGelir)</div>
+            <div class="ozet-etiket">Bu ayın rezervasyon geliri</div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3 anim-giris anim-gecikme-4">
+        <a class="ozet-kart" asp-controller="BakimKaydi" asp-action="Index">
+            <i class="bi bi-tools ozet-ikon" aria-hidden="true"></i>
+            <div class="ozet-sayi" data-say="@Math.Round(Model.BuYilBakimMaliyeti)" data-sonek=" ₺">@Bicim.Para(Model.BuYilBakimMaliyeti)</div>
+            <div class="ozet-etiket">Bu yılın bakım maliyeti</div>
+        </a>
     </div>
 </div>
 
-<div class="row g-3">
-    <div class="col-12 col-md-4 anim-giris anim-gecikme-1">
-        <a class="ozet-kart" asp-controller="Kategori" asp-action="Index">
-            <i class="bi bi-tags ozet-ikon" aria-hidden="true"></i>
-            <div class="ozet-sayi" data-say="@ViewData["KategoriSayisi"]">@ViewData["KategoriSayisi"]</div>
-            <div class="ozet-etiket">Kategori</div>
-        </a>
+<div class="row g-4">
+    <div class="col-12 col-xl-8 reveal">
+        <div class="yonetim-kart p-0 h-100">
+            <div class="kart-baslik">
+                <h2>Son rezervasyonlar</h2>
+                <a asp-controller="RezervasyonYonetimi" asp-action="Index">Tümü<i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
+            </div>
+            @if (Model.SonRezervasyonlar.Count == 0)
+            {
+                <div class="bos-durum"><i class="bi bi-calendar2" aria-hidden="true"></i>Henüz rezervasyon yok.</div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table yonetim-tablo">
+                        <tbody>
+                            @foreach (var r in Model.SonRezervasyonlar)
+                            {
+                                <tr>
+                                    <td class="text-secondary">#@r.Id</td>
+                                    <td>
+                                        <div class="fw-semibold">@r.Kullanici?.Ad @r.Kullanici?.Soyad</div>
+                                        <div class="small text-secondary">@r.Arac?.Marka @r.Arac?.Model</div>
+                                    </td>
+                                    <td class="text-nowrap small">@Bicim.Tarih(r.BaslangicTarihi) – @Bicim.Tarih(r.BitisTarihi)</td>
+                                    <td class="text-nowrap fw-semibold">@Bicim.Para(r.ToplamUcret)</td>
+                                    <td class="text-end"><span class="@Bicim.Rozet(r.Durum)">@Bicim.Ad(r.Durum)</span></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
     </div>
-    <div class="col-12 col-md-4 anim-giris anim-gecikme-2">
-        <a class="ozet-kart" asp-controller="Sube" asp-action="Index">
-            <i class="bi bi-geo-alt ozet-ikon" aria-hidden="true"></i>
-            <div class="ozet-sayi" data-say="@ViewData["SubeSayisi"]">@ViewData["SubeSayisi"]</div>
-            <div class="ozet-etiket">Şube</div>
-        </a>
-    </div>
-    <div class="col-12 col-md-4 anim-giris anim-gecikme-3">
-        <a class="ozet-kart koyu" asp-controller="Arac" asp-action="Index">
-            <i class="bi bi-car-front ozet-ikon" aria-hidden="true"></i>
-            <div class="ozet-sayi" data-say="@ViewData["AracSayisi"]">@ViewData["AracSayisi"]</div>
-            <div class="ozet-etiket">Araç</div>
-        </a>
+
+    <div class="col-12 col-xl-4 d-flex flex-column gap-4">
+        <div class="yonetim-kart reveal" style="--gecikme: .1s">
+            <h2 class="kart-alt-baslik">Filo durumu</h2>
+            <ul class="filo-durum">
+                <li><span class="rozet rozet-yesil">Müsait</span><strong>@Model.MusaitArac</strong></li>
+                <li><span class="rozet rozet-mavi">Kirada</span><strong>@Model.KiradaArac</strong></li>
+                <li><span class="rozet rozet-sari">Bakımda</span><strong>@Model.BakimdaArac</strong></li>
+            </ul>
+            <p class="small text-secondary mb-0 mt-3">@Model.AracSayisi araç · @Model.KategoriSayisi kategori · @Model.SubeSayisi şube</p>
+        </div>
+
+        <div class="yonetim-kart reveal" style="--gecikme: .2s">
+            <h2 class="kart-alt-baslik">Önümüzdeki 7 gün teslimler</h2>
+            @if (Model.YaklasanTeslimler.Count == 0)
+            {
+                <p class="text-secondary small mb-0">Bu hafta teslim edilecek onaylı rezervasyon yok.</p>
+            }
+            else
+            {
+                <ul class="teslim-liste">
+                    @foreach (var r in Model.YaklasanTeslimler)
+                    {
+                        <li>
+                            <div class="teslim-tarih"><span>@r.BaslangicTarihi.Day</span>@r.BaslangicTarihi.ToString("MMM", new System.Globalization.CultureInfo("tr-TR"))</div>
+                            <div>
+                                <div class="fw-semibold">@r.Arac?.Marka @r.Arac?.Model</div>
+                                <div class="small text-secondary">@r.Kullanici?.Ad @r.Kullanici?.Soyad · @r.AlisSube?.Ad</div>
+                            </div>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
     </div>
 </div>
