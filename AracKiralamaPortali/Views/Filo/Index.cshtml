@@ -1,0 +1,92 @@
+@model List<Arac>
+@{
+    ViewData["Title"] = "Araçlar";
+    var filtre = (FiloFiltre)ViewData["Filtre"]!;
+    var kategoriler = (SelectList)ViewData["Kategoriler"]!;
+    var subeler = (SelectList)ViewData["Subeler"]!;
+    var gunSayisi = (int)ViewData["GunSayisi"]!;
+    var bugun = DateTime.Today.ToString("yyyy-MM-dd");
+}
+
+@section Hero {
+    <section class="sayfa-ust">
+        <div class="container">
+            <div class="ust-baslik mb-2 anim-giris">Filomuz</div>
+            <h1 class="sayfa-ust-baslik anim-giris anim-gecikme-1">Size uygun aracı seçin.</h1>
+            <p class="sayfa-ust-metin anim-giris anim-gecikme-2">Tarih seçerseniz yalnızca o günlerde müsait araçları ve toplam ücreti görürsünüz.</p>
+
+            <form method="get" class="filtre-panel anim-giris anim-gecikme-3" role="search" aria-label="Araç filtreleri">
+                <div class="filtre-alan">
+                    <label for="Baslangic">Alış tarihi</label>
+                    <input type="date" id="Baslangic" name="Baslangic" value="@filtre.Baslangic?.ToString("yyyy-MM-dd")" min="@bugun" class="form-control" />
+                </div>
+                <div class="filtre-alan">
+                    <label for="Bitis">İade tarihi</label>
+                    <input type="date" id="Bitis" name="Bitis" value="@filtre.Bitis?.ToString("yyyy-MM-dd")" min="@bugun" class="form-control" />
+                </div>
+                <div class="filtre-alan">
+                    <label for="KategoriId">Kategori</label>
+                    <select id="KategoriId" name="KategoriId" class="form-select" asp-items="kategoriler"><option value="">Tümü</option></select>
+                </div>
+                <div class="filtre-alan">
+                    <label for="SubeId">Şube</label>
+                    <select id="SubeId" name="SubeId" class="form-select" asp-items="subeler"><option value="">Tümü</option></select>
+                </div>
+                <div class="filtre-alan filtre-fiyat">
+                    <span class="filtre-etiket" id="fiyatEtiket">Günlük ücret (₺)</span>
+                    <div class="d-flex gap-2" role="group" aria-labelledby="fiyatEtiket">
+                        <input type="number" name="EnAzUcret" value="@filtre.EnAzUcret?.ToString("0")" min="0" step="100" class="form-control" placeholder="En az" aria-label="En az günlük ücret" />
+                        <input type="number" name="EnFazlaUcret" value="@filtre.EnFazlaUcret?.ToString("0")" min="0" step="100" class="form-control" placeholder="En fazla" aria-label="En fazla günlük ücret" />
+                    </div>
+                </div>
+                <div class="filtre-alan">
+                    <label for="Siralama">Sıralama</label>
+                    <select id="Siralama" name="Siralama" class="form-select">
+                        <option value="artan" selected="@(filtre.Siralama is null or "artan")">Fiyat: düşükten yükseğe</option>
+                        <option value="azalan" selected="@(filtre.Siralama == "azalan")">Fiyat: yüksekten düşüğe</option>
+                        <option value="yeni" selected="@(filtre.Siralama == "yeni")">En yeni model</option>
+                    </select>
+                </div>
+                <div class="filtre-dugmeler">
+                    <button type="submit" class="btn btn-vurgu"><i class="bi bi-search me-2" aria-hidden="true"></i>Araç Bul</button>
+                    <a asp-action="Index" class="btn btn-outline-light rounded-0">Temizle</a>
+                </div>
+            </form>
+        </div>
+    </section>
+}
+
+@if (ViewData["TarihHatasi"] != null)
+{
+    <div class="hesap-hata mt-2" role="alert"><i class="bi bi-exclamation-circle me-2" aria-hidden="true"></i>@ViewData["TarihHatasi"] Tarih filtresi uygulanmadı.</div>
+}
+
+<div class="liste-ozet">
+    <p class="mb-0" role="status">
+        <strong>@Model.Count araç</strong>
+        @if (gunSayisi > 0)
+        {
+            <span class="text-secondary">· @Bicim.Tarih(filtre.Baslangic!.Value) – @Bicim.Tarih(filtre.Bitis!.Value) arasında müsait (@gunSayisi gün)</span>
+        }
+    </p>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="bos-durum yonetim-kart">
+        <i class="bi bi-car-front" aria-hidden="true"></i>
+        Seçtiğiniz ölçütlere uygun araç bulunamadı.<br />
+        <a asp-action="Index" class="btn btn-cizgili mt-3">Filtreleri Temizle</a>
+    </div>
+}
+else
+{
+    <div class="arac-izgara">
+        @for (var i = 0; i < Model.Count; i++)
+        {
+            <div class="reveal" style="--gecikme: @((i % 3) * 0.08)s">
+                <partial name="_AracKart" model="Model[i]" />
+            </div>
+        }
+    </div>
+}

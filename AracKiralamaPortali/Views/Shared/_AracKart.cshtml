@@ -1,0 +1,38 @@
+@model Arac
+@{
+    // Liste sayfası tarih seçtiyse gün sayısı ve tarihler ViewData'dan gelir.
+    var gunSayisi = (int)(ViewData["GunSayisi"] ?? 0);
+    var filtre = ViewData["Filtre"] as FiloFiltre;
+    var baslangic = gunSayisi > 0 ? filtre?.Baslangic?.ToString("yyyy-MM-dd") : null;
+    var bitis = gunSayisi > 0 ? filtre?.Bitis?.ToString("yyyy-MM-dd") : null;
+}
+
+<article class="arac-kart">
+    <a asp-controller="Filo" asp-action="Detay" asp-route-id="@Model.Id" asp-route-baslangic="@baslangic" asp-route-bitis="@bitis"
+       class="arac-kart-gorsel" tabindex="-1" aria-hidden="true">
+        <partial name="_AracGorsel" model="Model" />
+        <span class="arac-kart-kategori">@Model.Kategori?.Ad</span>
+    </a>
+    <div class="arac-kart-govde">
+        <h3 class="arac-kart-baslik">
+            <a asp-controller="Filo" asp-action="Detay" asp-route-id="@Model.Id" asp-route-baslangic="@baslangic" asp-route-bitis="@bitis">@Model.Marka @Model.Model</a>
+        </h3>
+        <ul class="arac-kart-ozellik">
+            <li><i class="bi bi-calendar3" aria-hidden="true"></i>@Model.Yil</li>
+            <li><i class="bi bi-gear" aria-hidden="true"></i>@Model.Vites</li>
+            <li><i class="bi bi-fuel-pump" aria-hidden="true"></i>@Model.YakitTuru</li>
+        </ul>
+        <div class="arac-kart-sube"><i class="bi bi-geo-alt" aria-hidden="true"></i>@Model.Sube?.Ad, @Model.Sube?.Sehir</div>
+        <div class="arac-kart-alt">
+            <div class="arac-kart-fiyat">
+                <strong>@Bicim.Para(Model.GunlukUcret)</strong><span>/ gün</span>
+                @if (gunSayisi > 0)
+                {
+                    <div class="arac-kart-toplam">@gunSayisi gün · <b>@Bicim.Para(Model.GunlukUcret * gunSayisi)</b></div>
+                }
+            </div>
+            <a asp-controller="Filo" asp-action="Detay" asp-route-id="@Model.Id" asp-route-baslangic="@baslangic" asp-route-bitis="@bitis"
+               class="btn btn-vurgu btn-sm" aria-label="@Model.Marka @Model.Model incele">İncele</a>
+        </div>
+    </div>
+</article>

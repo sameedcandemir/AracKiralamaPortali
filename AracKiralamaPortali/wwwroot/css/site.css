@@ -882,3 +882,158 @@ a.ozet-kart:hover {
 .foto-alan { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
 .foto-onizleme { width: 160px; aspect-ratio: 4 / 3; overflow: hidden; background: #0b0b0c; flex: 0 0 160px; }
 .foto-onizleme img { animation: belir .4s ease both; }
+
+/* =========================================================
+   Müşteri sayfaları: sayfa başlığı, filtre paneli, araç kartları
+   ========================================================= */
+.sayfa-ust {
+  background:
+    radial-gradient(circle at 85% 0%, rgba(201, 162, 77, .16), transparent 45%),
+    var(--ak-siyah);
+  color: #fff;
+  padding: 3.5rem 0 2.5rem;
+}
+
+.sayfa-ust-baslik {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1.05;
+  margin-bottom: .75rem;
+}
+
+.sayfa-ust-metin { color: rgba(255, 255, 255, .65); max-width: 40rem; margin-bottom: 2rem; }
+
+.filtre-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(255, 255, 255, .12);
+  padding: 1.25rem;
+}
+
+.filtre-panel label,
+.filtre-panel .filtre-etiket {
+  display: block;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .6);
+  margin-bottom: .4rem;
+}
+
+.filtre-panel .form-control,
+.filtre-panel .form-select {
+  border-radius: 0;
+  min-height: 44px;
+  background-color: #141416;
+  border-color: rgba(255, 255, 255, .2);
+  color: #fff;
+  color-scheme: dark;
+}
+
+.filtre-panel .form-control::placeholder { color: rgba(255, 255, 255, .4); }
+
+.filtre-panel .form-control:focus,
+.filtre-panel .form-select:focus {
+  border-color: var(--ak-vurgu);
+  box-shadow: 0 0 0 1px var(--ak-vurgu);
+  background-color: #141416;
+  color: #fff;
+}
+
+.filtre-panel .form-select {
+  --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23c9a24d' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+.filtre-fiyat { grid-column: span 2; }
+@media (max-width: 575.98px) { .filtre-fiyat { grid-column: auto; } }
+
+.filtre-dugmeler { display: flex; gap: .5rem; align-items: flex-end; flex-wrap: wrap; }
+.filtre-dugmeler .btn { flex: 1 1 auto; }
+
+.liste-ozet { display: flex; justify-content: space-between; align-items: center; margin: .5rem 0 1.5rem; }
+
+.arac-izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.5rem;
+}
+
+.arac-kart {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  border: 1px solid #e4e4e7;
+  transition: transform .4s cubic-bezier(.2, .7, .2, 1), box-shadow .4s ease, border-color .3s ease;
+}
+
+.arac-kart:hover {
+  transform: translateY(-5px);
+  border-color: #d4d4d8;
+  box-shadow: 0 26px 40px -30px rgba(0, 0, 0, .55);
+}
+
+.arac-kart-gorsel {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--ak-siyah);
+}
+
+.arac-kart-gorsel .arac-foto,
+.arac-kart-gorsel .arac-yer-tutucu { transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.arac-kart:hover .arac-kart-gorsel .arac-foto,
+.arac-kart:hover .arac-kart-gorsel .arac-yer-tutucu { transform: scale(1.06); }
+
+.arac-kart-kategori {
+  position: absolute;
+  top: .9rem;
+  left: .9rem;
+  background: rgba(11, 11, 12, .8);
+  color: #fff;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  padding: .35rem .7rem;
+  border-left: 2px solid var(--ak-vurgu);
+}
+
+.arac-kart-govde { display: flex; flex-direction: column; gap: .7rem; padding: 1.25rem 1.25rem 1.35rem; flex: 1; }
+
+.arac-kart-baslik { font-size: 1.2rem; font-weight: 700; letter-spacing: -.01em; margin: 0; }
+.arac-kart-baslik a { color: inherit; text-decoration: none; }
+.arac-kart-baslik a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.arac-kart-ozellik { display: flex; flex-wrap: wrap; gap: .4rem 1rem; list-style: none; padding: 0; margin: 0; font-size: .85rem; color: #52525b; }
+.arac-kart-ozellik i { color: #7a5c12; margin-right: .35rem; }
+
+.arac-kart-sube { font-size: .85rem; color: #71717a; }
+.arac-kart-sube i { margin-right: .35rem; }
+
+.arac-kart-alt {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid #f0f0f2;
+}
+
+.arac-kart-fiyat strong { font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; }
+.arac-kart-fiyat span { font-size: .85rem; color: #71717a; margin-left: .25rem; }
+.arac-kart-toplam { font-size: .8rem; color: #52525b; margin-top: .15rem; }
+
+.btn-sm { padding: .6rem 1.1rem; font-size: .75rem; min-height: 40px; }
+
+/* Ana sayfa: öne çıkan araçlar */
+.one-cikan-ust { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+
+/* Menüde seçili sayfa */
+.site-navbar .nav-link.aktif { color: #fff; }

@@ -1,14 +1,25 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using AracKiralamaPortali.Data;
 using AracKiralamaPortali.Models;
 
 namespace AracKiralamaPortali.Controllers;
 
-public class HomeController : Controller
+public class HomeController(AppDbContext context) : Controller
 {
-    public IActionResult Index()
+    public async Task<IActionResult> Index()
     {
-        return View();
+        // Ana sayfada "Filomuzdan seçmeler": bakımda olmayan en üst segment 3 araç
+        var oneCikanlar = await context.Araclar
+            .Include(a => a.Kategori)
+            .Include(a => a.Sube)
+            .Where(a => a.Durum != AracDurumu.Bakimda)
+            .OrderByDescending(a => a.GunlukUcret)
+            .Take(3)
+            .ToListAsync();
+
+        return View(oneCikanlar);
     }
 
     public IActionResult Gizlilik()

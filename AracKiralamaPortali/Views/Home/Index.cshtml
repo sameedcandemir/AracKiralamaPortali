@@ -1,4 +1,5 @@
-﻿@{
+﻿@model List<Arac>
+@{
     ViewData["Title"] = "Ana Sayfa";
 }
 
@@ -11,7 +12,7 @@
                     <h1 class="hero-baslik mb-4 anim-giris anim-gecikme-1">Yolculuğunuz,<br />standartlarınız kadar seçkin.</h1>
                     <p class="hero-metin mb-4 anim-giris anim-gecikme-2">Şubelerimizdeki araçları inceleyin, tarih aralığını seçin ve rezervasyonunuzu birkaç adımda oluşturun.</p>
                     <div class="d-flex flex-wrap gap-2 anim-giris anim-gecikme-3">
-                        <a href="#hizmetler" class="btn btn-vurgu">Hizmetlerimiz</a>
+                        <a asp-controller="Filo" asp-action="Index" class="btn btn-vurgu">Araçları İncele</a>
                         <a href="#nasil-calisir" class="btn btn-outline-light rounded-0 px-4">Nasıl Çalışır?</a>
                     </div>
                 </div>
@@ -75,6 +76,27 @@
         </div>
     </div>
 </section>
+
+@if (Model.Count > 0)
+{
+    <section class="bolum pt-0">
+        <div class="one-cikan-ust reveal">
+            <div>
+                <div class="ust-baslik mb-2">Filomuzdan Seçmeler</div>
+                <h2 class="bolum-baslik mb-0">Yola çıkmaya hazır araçlar.</h2>
+            </div>
+            <a asp-controller="Filo" asp-action="Index" class="btn btn-cizgili">Tüm Araçlar<i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
+        </div>
+        <div class="arac-izgara">
+            @for (var i = 0; i < Model.Count; i++)
+            {
+                <div class="reveal" style="--gecikme: @(i * 0.1)s">
+                    <partial name="_AracKart" model="Model[i]" />
+                </div>
+            }
+        </div>
+    </section>
+}
 
 <section id="nasil-calisir" class="bolum bolum-koyu">
     <div class="reveal">

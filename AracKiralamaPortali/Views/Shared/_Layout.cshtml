@@ -28,9 +28,15 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="anaMenu">
+                    @{
+                        var aktifSayfa = ViewContext.RouteData.Values["controller"]?.ToString();
+                    }
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
+                            <a class="nav-link @(aktifSayfa == "Home" ? "aktif" : "")" asp-area="" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(aktifSayfa == "Filo" ? "aktif" : "")" asp-area="" asp-controller="Filo" asp-action="Index">Araçlar</a>
                         </li>
                     </ul>
                     <partial name="_GirisDurumu" />
@@ -76,6 +82,7 @@
                     <div class="footer-baslik">Sayfalar</div>
                     <ul class="list-unstyled small mb-0">
                         <li><a asp-area="" asp-controller="Home" asp-action="Index">Ana Sayfa</a></li>
+                        <li><a asp-area="" asp-controller="Filo" asp-action="Index">Araçlar</a></li>
                         <li><a asp-area="" asp-controller="Home" asp-action="Gizlilik">Gizlilik</a></li>
                     </ul>
                 </div>
