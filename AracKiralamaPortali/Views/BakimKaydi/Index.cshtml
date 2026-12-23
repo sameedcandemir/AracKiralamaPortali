@@ -1,0 +1,73 @@
+@model List<BakimKaydi>
+@{
+    ViewData["Title"] = "Bakım Kayıtları";
+    Layout = "_YonetimLayout";
+    var araclar = (SelectList)ViewData["Araclar"]!;
+    var toplam = (decimal)ViewData["ToplamMaliyet"]!;
+}
+
+<div class="yonetim-ust anim-giris">
+    <div>
+        <div class="ust-baslik mb-2">Yönetim</div>
+        <h1 class="yonetim-baslik">Bakım Kayıtları</h1>
+    </div>
+    <a asp-action="Ekle" class="btn btn-vurgu"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Yeni Bakım Kaydı</a>
+</div>
+
+<form method="get" class="yonetim-filtre anim-giris anim-gecikme-1">
+    <label for="aracId" class="visually-hidden">Araç</label>
+    <select id="aracId" name="aracId" class="form-select" asp-items="araclar"><option value="">Tüm araçlar</option></select>
+    <button type="submit" class="btn btn-cizgili"><i class="bi bi-funnel me-2" aria-hidden="true"></i>Süz</button>
+</form>
+
+<div class="yonetim-kart p-0 anim-giris anim-gecikme-2">
+    <div class="table-responsive">
+        <table class="table yonetim-tablo">
+            <thead>
+                <tr>
+                    <th>Tarih</th>
+                    <th>Araç</th>
+                    <th>Bakım Türü</th>
+                    <th>Açıklama</th>
+                    <th class="text-end">Maliyet</th>
+                    <th class="text-end">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr><td colspan="6"><div class="bos-durum"><i class="bi bi-tools" aria-hidden="true"></i>Bakım kaydı bulunamadı.</div></td></tr>
+                }
+                @foreach (var b in Model)
+                {
+                    <tr>
+                        <td class="text-nowrap">@Bicim.Tarih(b.Tarih)</td>
+                        <td>
+                            <div class="fw-semibold">@b.Arac?.Marka @b.Arac?.Model</div>
+                            <div class="small text-secondary">@b.Arac?.Plaka</div>
+                        </td>
+                        <td>@b.BakimTuru</td>
+                        <td class="text-secondary small">@b.Aciklama</td>
+                        <td class="text-end text-nowrap fw-semibold">@Bicim.Para(b.Maliyet)</td>
+                        <td>
+                            <div class="islemler">
+                                <a asp-action="Duzenle" asp-route-id="@b.Id" class="islem" title="Düzenle" aria-label="Bakım kaydı düzenle"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+                                <a asp-action="Sil" asp-route-id="@b.Id" class="islem sil" title="Sil" aria-label="Bakım kaydı sil"><i class="bi bi-trash" aria-hidden="true"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+            @if (Model.Count > 0)
+            {
+                <tfoot>
+                    <tr>
+                        <td colspan="4" class="text-end fw-semibold">Toplam (@Model.Count kayıt)</td>
+                        <td class="text-end text-nowrap fw-bold">@Bicim.Para(toplam)</td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            }
+        </table>
+    </div>
+</div>

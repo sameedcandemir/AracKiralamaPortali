@@ -1,0 +1,33 @@
+@model BakimKaydi
+@{
+    ViewData["Title"] = "Bakım Kaydı Sil";
+    Layout = "_YonetimLayout";
+}
+
+<div class="yonetim-ust anim-giris">
+    <div>
+        <div class="ust-baslik mb-2">Bakım Kayıtları</div>
+        <h1 class="yonetim-baslik">Bakım Kaydı Sil</h1>
+    </div>
+</div>
+
+<div class="yonetim-kart yonetim-form anim-giris anim-gecikme-1">
+    <div class="sil-uyari">Bu bakım kaydını silmek istediğinize emin misiniz? Bu işlem geri alınamaz.</div>
+
+    <dl class="detay-liste mb-4">
+        <dt>Araç</dt>
+        <dd>@Model.Arac?.Marka @Model.Arac?.Model (@Model.Arac?.Plaka)</dd>
+        <dt>@Html.DisplayNameFor(m => m.Tarih)</dt>
+        <dd>@Bicim.Tarih(Model.Tarih)</dd>
+        <dt>@Html.DisplayNameFor(m => m.BakimTuru)</dt>
+        <dd>@Model.BakimTuru</dd>
+        <dt>@Html.DisplayNameFor(m => m.Maliyet)</dt>
+        <dd>@Bicim.Para(Model.Maliyet)</dd>
+    </dl>
+
+    <form asp-action="Sil" method="post" class="d-flex flex-wrap gap-2">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-sil"><i class="bi bi-trash me-2" aria-hidden="true"></i>Sil</button>
+        <a asp-action="Index" class="btn btn-cizgili">Vazgeç</a>
+    </form>
+</div>

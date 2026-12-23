@@ -1,0 +1,48 @@
+@model BakimKaydi
+@{
+    var araclar = (SelectList)ViewData["Araclar"]!;
+}
+
+<div asp-validation-summary="ModelOnly" class="hesap-hata" role="alert"></div>
+
+<div class="mb-3">
+    <label asp-for="AracId" class="form-label"></label>
+    <select asp-for="AracId" class="form-select" asp-items="araclar"><option value="">Seçin</option></select>
+    <span asp-validation-for="AracId" class="text-danger small"></span>
+</div>
+
+<div class="row">
+    <div class="col-12 col-sm-6 mb-3">
+        <label asp-for="Tarih" class="form-label"></label>
+        <input asp-for="Tarih" class="form-control" type="date" />
+        <span asp-validation-for="Tarih" class="text-danger small"></span>
+    </div>
+    <div class="col-12 col-sm-6 mb-3">
+        <label asp-for="Maliyet" class="form-label">Maliyet (₺)</label>
+        <input asp-for="Maliyet" class="form-control" type="number" min="0" step="0.01" />
+        <span asp-validation-for="Maliyet" class="text-danger small"></span>
+    </div>
+</div>
+
+<div class="mb-3">
+    <label asp-for="BakimTuru" class="form-label"></label>
+    <input asp-for="BakimTuru" class="form-control" list="bakimTurleri" />
+    <datalist id="bakimTurleri">
+        @foreach (var tur in AracKiralamaPortali.Controllers.BakimKaydiController.BakimTurleri)
+        {
+            <option value="@tur"></option>
+        }
+    </datalist>
+    <span asp-validation-for="BakimTuru" class="text-danger small"></span>
+</div>
+
+<div class="mb-4">
+    <label asp-for="Aciklama" class="form-label"></label>
+    <textarea asp-for="Aciklama" class="form-control" rows="3"></textarea>
+    <span asp-validation-for="Aciklama" class="text-danger small"></span>
+</div>
+
+<div class="d-flex flex-wrap gap-2">
+    <button type="submit" class="btn btn-vurgu">Kaydet</button>
+    <a asp-action="Index" class="btn btn-cizgili">Vazgeç</a>
+</div>
