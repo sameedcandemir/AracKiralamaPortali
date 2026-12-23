@@ -1,0 +1,44 @@
+@model Arac
+@{
+    ViewData["Title"] = "Araç Sil";
+    Layout = "_YonetimLayout";
+    var gecmisVar = Model.Rezervasyonlar.Count > 0 || Model.BakimKayitlari.Count > 0;
+}
+
+<div class="yonetim-ust anim-giris">
+    <div>
+        <div class="ust-baslik mb-2">Araçlar</div>
+        <h1 class="yonetim-baslik">Araç Sil</h1>
+    </div>
+</div>
+
+<div class="yonetim-kart yonetim-form anim-giris anim-gecikme-1">
+    @if (gecmisVar)
+    {
+        <div class="sil-uyari" role="alert">
+            Bu aracın <strong>@Model.Rezervasyonlar.Count rezervasyonu</strong> ve <strong>@Model.BakimKayitlari.Count bakım kaydı</strong> var.
+            Geçmiş kaybolmasın diye silinemez; araç kullanılmayacaksa durumunu değiştirin.
+        </div>
+    }
+    else
+    {
+        <div class="sil-uyari">Bu aracı silmek istediğinize emin misiniz? Fotoğrafı da silinecek; bu işlem geri alınamaz.</div>
+    }
+
+    <div class="d-flex align-items-center gap-3 mb-4">
+        <div class="arac-kucuk"><partial name="_AracGorsel" model="Model" /></div>
+        <div>
+            <div class="fw-semibold">@Model.Marka @Model.Model</div>
+            <div class="small text-secondary">@Model.Plaka · @Model.Kategori?.Ad · @Model.Sube?.Ad</div>
+        </div>
+    </div>
+
+    <form asp-action="Sil" method="post" class="d-flex flex-wrap gap-2">
+        <input type="hidden" asp-for="Id" />
+        @if (!gecmisVar)
+        {
+            <button type="submit" class="btn btn-sil"><i class="bi bi-trash me-2" aria-hidden="true"></i>Sil</button>
+        }
+        <a asp-action="Index" class="btn btn-cizgili">Vazgeç</a>
+    </form>
+</div>

@@ -1,0 +1,84 @@
+@model List<Arac>
+@{
+    ViewData["Title"] = "Araçlar";
+    Layout = "_YonetimLayout";
+    var kategoriler = (SelectList)ViewData["Kategoriler"]!;
+    var subeler = (SelectList)ViewData["Subeler"]!;
+    var seciliDurum = ViewData["SeciliDurum"] as AracDurumu?;
+}
+
+<div class="yonetim-ust anim-giris">
+    <div>
+        <div class="ust-baslik mb-2">Yönetim</div>
+        <h1 class="yonetim-baslik">Araçlar</h1>
+    </div>
+    <a asp-action="Ekle" class="btn btn-vurgu"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Yeni Araç</a>
+</div>
+
+<form method="get" class="yonetim-filtre anim-giris anim-gecikme-1" role="search">
+    <label for="arama" class="visually-hidden">Araç ara</label>
+    <input id="arama" name="arama" value="@ViewData["Arama"]" class="form-control" placeholder="Marka, model veya plaka" />
+    <label for="kategoriId" class="visually-hidden">Kategori</label>
+    <select id="kategoriId" name="kategoriId" class="form-select" asp-items="kategoriler"><option value="">Tüm kategoriler</option></select>
+    <label for="subeId" class="visually-hidden">Şube</label>
+    <select id="subeId" name="subeId" class="form-select" asp-items="subeler"><option value="">Tüm şubeler</option></select>
+    <label for="durum" class="visually-hidden">Durum</label>
+    <select id="durum" name="durum" class="form-select">
+        <option value="">Tüm durumlar</option>
+        @foreach (AracDurumu d in Enum.GetValues<AracDurumu>())
+        {
+            <option value="@d" selected="@(seciliDurum == d)">@Bicim.Ad(d)</option>
+        }
+    </select>
+    <button type="submit" class="btn btn-cizgili"><i class="bi bi-funnel me-2" aria-hidden="true"></i>Süz</button>
+</form>
+
+<div class="yonetim-kart p-0 anim-giris anim-gecikme-2">
+    <div class="table-responsive">
+        <table class="table yonetim-tablo">
+            <thead>
+                <tr>
+                    <th>Araç</th>
+                    <th>Plaka</th>
+                    <th>Kategori</th>
+                    <th>Şube</th>
+                    <th>Günlük</th>
+                    <th>Durum</th>
+                    <th class="text-end">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr><td colspan="7"><div class="bos-durum"><i class="bi bi-car-front" aria-hidden="true"></i>Araç bulunamadı.</div></td></tr>
+                }
+                @foreach (var arac in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="arac-kucuk"><partial name="_AracGorsel" model="arac" /></div>
+                                <div>
+                                    <div class="fw-semibold">@arac.Marka @arac.Model</div>
+                                    <div class="small text-secondary">@arac.Yil · @arac.YakitTuru · @arac.Vites</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="text-nowrap">@arac.Plaka</td>
+                        <td>@arac.Kategori?.Ad</td>
+                        <td>@arac.Sube?.Ad</td>
+                        <td class="text-nowrap fw-semibold">@Bicim.Para(arac.GunlukUcret)</td>
+                        <td><span class="@Bicim.Rozet(arac.Durum)">@Bicim.Ad(arac.Durum)</span></td>
+                        <td>
+                            <div class="islemler">
+                                <a asp-action="Detay" asp-route-id="@arac.Id" class="islem" title="Detay" aria-label="@arac.Marka @arac.Model detay"><i class="bi bi-eye" aria-hidden="true"></i></a>
+                                <a asp-action="Duzenle" asp-route-id="@arac.Id" class="islem" title="Düzenle" aria-label="@arac.Marka @arac.Model düzenle"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+                                <a asp-action="Sil" asp-route-id="@arac.Id" class="islem sil" title="Sil" aria-label="@arac.Marka @arac.Model sil"><i class="bi bi-trash" aria-hidden="true"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

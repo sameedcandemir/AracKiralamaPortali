@@ -1,0 +1,13 @@
+@model Arac
+@* Aracın fotoğrafı; fotoğraf yoksa markalı bir yer tutucu gösterilir. *@
+@if (!string.IsNullOrEmpty(Model.FotografYolu))
+{
+    <img src="@Model.FotografYolu" alt="@Model.Marka @Model.Model" class="arac-foto" loading="lazy" />
+}
+else
+{
+    <div class="arac-yer-tutucu" role="img" aria-label="@Model.Marka @Model.Model, fotoğraf yok">
+        <i class="bi bi-car-front" aria-hidden="true"></i>
+        <span>@Model.Marka</span>
+    </div>
+}

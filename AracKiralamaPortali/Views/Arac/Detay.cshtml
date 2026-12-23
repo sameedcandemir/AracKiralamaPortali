@@ -1,0 +1,44 @@
+@model Arac
+@{
+    ViewData["Title"] = $"{Model.Marka} {Model.Model}";
+    Layout = "_YonetimLayout";
+}
+
+<div class="yonetim-ust anim-giris">
+    <div>
+        <div class="ust-baslik mb-2">Araçlar</div>
+        <h1 class="yonetim-baslik">@Model.Marka @Model.Model</h1>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="Duzenle" asp-route-id="@Model.Id" class="btn btn-vurgu"><i class="bi bi-pencil me-2" aria-hidden="true"></i>Düzenle</a>
+        <a asp-action="Index" class="btn btn-cizgili">Listeye Dön</a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-12 col-xl-5 anim-giris anim-gecikme-1">
+        <div class="arac-buyuk"><partial name="_AracGorsel" model="Model" /></div>
+    </div>
+    <div class="col-12 col-xl-7 anim-giris anim-gecikme-2">
+        <div class="yonetim-kart">
+            <dl class="detay-liste">
+                <dt>Durum</dt>
+                <dd><span class="@Bicim.Rozet(Model.Durum)">@Bicim.Ad(Model.Durum)</span></dd>
+                <dt>@Html.DisplayNameFor(m => m.Plaka)</dt>
+                <dd>@Model.Plaka</dd>
+                <dt>@Html.DisplayNameFor(m => m.Yil)</dt>
+                <dd>@Model.Yil</dd>
+                <dt>Yakıt / Vites</dt>
+                <dd>@Model.YakitTuru · @Model.Vites</dd>
+                <dt>Kategori</dt>
+                <dd>@Model.Kategori?.Ad</dd>
+                <dt>Şube</dt>
+                <dd>@Model.Sube?.Ad</dd>
+                <dt>Günlük Ücret</dt>
+                <dd class="fw-semibold">@Bicim.Para(Model.GunlukUcret)</dd>
+                <dt>Geçmiş</dt>
+                <dd>@Model.Rezervasyonlar.Count rezervasyon · @Model.BakimKayitlari.Count bakım kaydı</dd>
+            </dl>
+        </div>
+    </div>
+</div>

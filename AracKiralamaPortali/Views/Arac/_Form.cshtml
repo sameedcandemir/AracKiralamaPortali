@@ -1,0 +1,89 @@
+@model Arac
+@{
+    var kategoriler = (SelectList)ViewData["Kategoriler"]!;
+    var subeler = (SelectList)ViewData["Subeler"]!;
+    var yakitTurleri = (SelectList)ViewData["YakitTurleri"]!;
+    var vitesTurleri = (SelectList)ViewData["VitesTurleri"]!;
+}
+
+<div asp-validation-summary="ModelOnly" class="hesap-hata" role="alert"></div>
+
+<div class="row">
+    <div class="col-12 col-sm-6 mb-3">
+        <label asp-for="Marka" class="form-label"></label>
+        <input asp-for="Marka" class="form-control" />
+        <span asp-validation-for="Marka" class="text-danger small"></span>
+    </div>
+    <div class="col-12 col-sm-6 mb-3">
+        <label asp-for="Model" class="form-label"></label>
+        <input asp-for="Model" class="form-control" />
+        <span asp-validation-for="Model" class="text-danger small"></span>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12 col-sm-4 mb-3">
+        <label asp-for="Yil" class="form-label"></label>
+        <input asp-for="Yil" class="form-control" type="number" min="1990" max="2100" />
+        <span asp-validation-for="Yil" class="text-danger small"></span>
+    </div>
+    <div class="col-12 col-sm-4 mb-3">
+        <label asp-for="Plaka" class="form-label"></label>
+        <input asp-for="Plaka" class="form-control text-uppercase" placeholder="34 ABC 123" />
+        <span asp-validation-for="Plaka" class="text-danger small"></span>
+    </div>
+    <div class="col-12 col-sm-4 mb-3">
+        <label asp-for="GunlukUcret" class="form-label">Günlük Ücret (₺)</label>
+        <input asp-for="GunlukUcret" class="form-control" type="number" min="1" step="1" />
+        <span asp-validation-for="GunlukUcret" class="text-danger small"></span>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12 col-sm-4 mb-3">
+        <label asp-for="YakitTuru" class="form-label"></label>
+        <select asp-for="YakitTuru" class="form-select" asp-items="yakitTurleri"><option value="">Seçin</option></select>
+        <span asp-validation-for="YakitTuru" class="text-danger small"></span>
+    </div>
+    <div class="col-12 col-sm-4 mb-3">
+        <label asp-for="Vites" class="form-label"></label>
+        <select asp-for="Vites" class="form-select" asp-items="vitesTurleri"><option value="">Seçin</option></select>
+        <span asp-validation-for="Vites" class="text-danger small"></span>
+    </div>
+    <div class="col-12 col-sm-4 mb-3">
+        <label asp-for="Durum" class="form-label"></label>
+        <select asp-for="Durum" class="form-select" asp-items="Html.GetEnumSelectList<AracDurumu>()"></select>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12 col-sm-6 mb-3">
+        <label asp-for="KategoriId" class="form-label"></label>
+        <select asp-for="KategoriId" class="form-select" asp-items="kategoriler"><option value="">Seçin</option></select>
+        <span asp-validation-for="KategoriId" class="text-danger small"></span>
+    </div>
+    <div class="col-12 col-sm-6 mb-3">
+        <label asp-for="SubeId" class="form-label"></label>
+        <select asp-for="SubeId" class="form-select" asp-items="subeler"><option value="">Seçin</option></select>
+        <span asp-validation-for="SubeId" class="text-danger small"></span>
+    </div>
+</div>
+
+<div class="mb-4">
+    <label for="fotograf" class="form-label">Fotoğraf</label>
+    <div class="foto-alan">
+        <div class="foto-onizleme" id="fotoOnizleme">
+            <partial name="_AracGorsel" model="Model" />
+        </div>
+        <div class="flex-grow-1">
+            <input type="file" id="fotograf" name="fotograf" class="form-control" accept=".jpg,.jpeg,.png,.webp" data-onizleme="#fotoOnizleme" aria-describedby="fotografYardim" />
+            <div id="fotografYardim" class="form-text">JPG, PNG veya WEBP; en fazla 5 MB. @(string.IsNullOrEmpty(Model.FotografYolu) ? "" : "Yeni dosya seçerseniz mevcut fotoğrafın yerine geçer.")</div>
+            <span class="text-danger small" data-valmsg-for="fotograf">@ViewData.ModelState["fotograf"]?.Errors.FirstOrDefault()?.ErrorMessage</span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex flex-wrap gap-2">
+    <button type="submit" class="btn btn-vurgu">Kaydet</button>
+    <a asp-action="Index" class="btn btn-cizgili">Vazgeç</a>
+</div>

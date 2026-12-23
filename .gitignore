@@ -483,3 +483,6 @@ $RECYCLE.BIN/
 
 # Yerel not dosyası (depoya gitmez)
 CLAUDE.md
+
+# Çalışırken yüklenen araç fotoğrafları (depoya gitmez)
+AracKiralamaPortali/wwwroot/uploads/

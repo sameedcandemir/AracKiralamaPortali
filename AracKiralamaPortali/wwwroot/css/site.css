@@ -841,3 +841,44 @@ a.ozet-kart:hover {
 .ozet-kart.koyu { background: var(--ak-siyah); border-color: var(--ak-siyah); color: #fff; }
 .ozet-kart.koyu .ozet-ikon { color: var(--ak-vurgu); }
 .ozet-kart.koyu .ozet-etiket { color: rgba(255, 255, 255, .6); }
+
+/* =========================================================
+   Araç görselleri
+   ========================================================= */
+.arac-foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Fotoğrafı olmayan araçlar için markalı yer tutucu */
+.arac-yer-tutucu {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  background:
+    radial-gradient(circle at 75% 20%, rgba(201, 162, 77, .18), transparent 55%),
+    linear-gradient(160deg, #1d1d21 0%, #0b0b0c 70%);
+  color: rgba(255, 255, 255, .55);
+  text-align: center;
+}
+
+.arac-yer-tutucu i { font-size: 2.6rem; color: var(--ak-vurgu); opacity: .75; line-height: 1; }
+.arac-yer-tutucu span { font-size: .7rem; font-weight: 800; letter-spacing: .28em; text-transform: uppercase; }
+
+.arac-kucuk { width: 76px; height: 52px; flex: 0 0 76px; overflow: hidden; background: #0b0b0c; }
+.arac-kucuk .arac-yer-tutucu i { font-size: 1.1rem; }
+.arac-kucuk .arac-yer-tutucu span { display: none; }
+
+.arac-buyuk { aspect-ratio: 4 / 3; overflow: hidden; background: #0b0b0c; }
+.arac-buyuk .arac-yer-tutucu i { font-size: 4.5rem; }
+.arac-buyuk .arac-yer-tutucu span { font-size: .9rem; }
+
+.foto-alan { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
+.foto-onizleme { width: 160px; aspect-ratio: 4 / 3; overflow: hidden; background: #0b0b0c; flex: 0 0 160px; }
+.foto-onizleme img { animation: belir .4s ease both; }

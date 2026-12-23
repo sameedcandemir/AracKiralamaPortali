@@ -1,12 +1,26 @@
+using System.Globalization;
 using AracKiralamaPortali.Data;
 using AracKiralamaPortali.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
+// Formdan gelen sayılar her bilgisayarda aynı okunsun ("1200.50" Türkçe Windows'ta 120050 olmasın).
+// Ekranda gösterilen para ve tarihler Yardimcilar/Bicim.cs ile Türkçe biçimlendirilir.
+CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.InvariantCulture;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-builder.Services.AddControllersWithViews();
+// Model bağlama hatalarını (ör. sayı alanına harf yazılması) Türkçe gösteriyoruz.
+builder.Services.AddControllersWithViews(options =>
+{
+    var mesajlar = options.ModelBindingMessageProvider;
+    mesajlar.SetValueMustBeANumberAccessor(alan => $"{alan} alanına bir sayı girin.");
+    mesajlar.SetValueMustNotBeNullAccessor(alan => $"{alan} alanı boş bırakılamaz.");
+    mesajlar.SetAttemptedValueIsInvalidAccessor((deger, alan) => $"\"{deger}\" değeri {alan} için geçerli değil.");
+    mesajlar.SetMissingBindRequiredValueAccessor(alan => $"{alan} alanı zorunludur.");
+    mesajlar.SetValueIsInvalidAccessor(deger => $"\"{deger}\" değeri geçerli değil.");
+});
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException("'DefaultConnection' bağlantı dizesi bulunamadı. README'deki user-secrets adımına bakın.");
@@ -43,6 +57,11 @@ if (!app.Environment.IsDevelopment())
 app.UseStatusCodePagesWithReExecute("/Home/Durum/{0}");
 
 app.UseHttpsRedirection();
+
+// Çalışırken yüklenen araç fotoğrafları (wwwroot/uploads) için gerekli;
+// MapStaticAssets yalnızca derleme anında var olan dosyaları sunar.
+app.UseStaticFiles();
+
 app.UseRouting();
 
 app.UseAuthentication();

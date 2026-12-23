@@ -1,0 +1,23 @@
+@model Arac
+@{
+    ViewData["Title"] = "Araç Düzenle";
+    Layout = "_YonetimLayout";
+}
+
+<div class="yonetim-ust anim-giris">
+    <div>
+        <div class="ust-baslik mb-2">Araçlar</div>
+        <h1 class="yonetim-baslik">@Model.Marka @Model.Model</h1>
+    </div>
+</div>
+
+<div class="yonetim-kart yonetim-form anim-giris anim-gecikme-1">
+    <form asp-action="Duzenle" method="post" enctype="multipart/form-data">
+        <input type="hidden" asp-for="Id" />
+        <partial name="_Form" model="Model" />
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

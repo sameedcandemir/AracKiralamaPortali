@@ -12,6 +12,21 @@ document.querySelectorAll(".sifre-goster").forEach(function (dugme) {
     });
 });
 
+// Fotoğraf seçilince önizleme: data-onizleme="#kutu" olan dosya alanı, seçilen resmi o kutuda gösterir.
+document.querySelectorAll("input[type=file][data-onizleme]").forEach(function (alan) {
+    alan.addEventListener("change", function () {
+        const kutu = document.querySelector(alan.dataset.onizleme);
+        const dosya = alan.files && alan.files[0];
+        if (!kutu || !dosya || !dosya.type.startsWith("image/")) return;
+
+        const resim = document.createElement("img");
+        resim.className = "arac-foto";
+        resim.alt = "Seçilen fotoğrafın önizlemesi";
+        resim.src = URL.createObjectURL(dosya);
+        kutu.replaceChildren(resim);
+    });
+});
+
 // Kaydırınca görünme: ".reveal" sınıflı öğe ekrana girince "gorundu" sınıfı eklenir,
 // CSS'teki geçiş animasyonu da böylece başlar.
 (function () {
